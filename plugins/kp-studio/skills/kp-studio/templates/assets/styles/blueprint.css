@@ -1,0 +1,191 @@
+/* kp-studio · стиль «Чертёж» (blueprint) · by Mindhalla · MIT
+   Для инженерных, строительных, производственных клиентов.
+   Белое поле с миллиметровой сеткой, линии 1 px, без градиентов, свечения и теней.
+   Подписи и цифры — IBM Plex Mono, текст — IBM Plex Sans (обе с кириллицей).
+   Фирменный цвет — только маркером: линии-акценты, номера, ключевые цифры.
+   Тёмные полосы — синька: глубокий тон бренда с тонкой сеткой.
+   Подключается после kp.css: <html data-kp-style="blueprint"> и
+   <link id="kp-style" rel="stylesheet" href="assets/styles/blueprint.css"> — их ставит scripts/style.py.
+   Шрифты: https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500&family=IBM+Plex+Sans:ital,wght@0,300..700;1,400&display=swap */
+
+/* ── Токены ─────────────────────────────────────────────────────────── */
+html[data-kp-style=blueprint]{
+  --font:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --mono:'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+  --bp-line:color-mix(in srgb,var(--ink) 72%,transparent);
+  --bp-hair:color-mix(in srgb,var(--ink) 18%,transparent);
+  --bp-grid:color-mix(in srgb,var(--accent) 6%,transparent);
+  --bp-grid2:color-mix(in srgb,var(--accent) 13%,transparent);
+  --bp-blue:var(--accent-dd);
+  --bp-sheet:repeating-linear-gradient(0deg,rgba(255,255,255,.075) 0 1px,transparent 1px 24px),repeating-linear-gradient(90deg,rgba(255,255,255,.075) 0 1px,transparent 1px 24px);
+  --lit:var(--bp-sheet),var(--bp-blue);
+  --lit-ink:var(--bp-sheet),var(--dark);
+  --lit-mint:#fff;
+  --band:var(--bp-sheet),var(--bp-blue);
+  /* цвета живых схем (kp-blocks.js читает их с блока) */
+  --kb-hot:var(--glow);
+}
+[data-kp-style=blueprint] body{font-size:16px;counter-reset:kpsheet}
+/* сетка — на main, а не на body: за концом страницы поле чистое (по нему shot-full.sh находит конец) */
+[data-kp-style=blueprint] main{
+  background-color:#fff;
+  background-image:linear-gradient(var(--bp-grid2) 1px,transparent 1px),linear-gradient(90deg,var(--bp-grid2) 1px,transparent 1px),linear-gradient(var(--bp-grid) 1px,transparent 1px),linear-gradient(90deg,var(--bp-grid) 1px,transparent 1px);
+  background-size:40px 40px,40px 40px,8px 8px,8px 8px;
+}
+
+/* ── Скругления: везде прямые углы, круги — только у линз и колец ───── */
+[data-kp-style=blueprint] :is(:focus-visible,.skip,.btn,.pill,.chip,.card,.tile,.panel,.lit,.lit-ink,.lit-mint,.dcard,.dcard>.face,.dcard .tag,.mstrip i,.dark-box,.stage,.wide-stage,.fold-all,.q-panel,.aud-tabs button,.browser,.browser>div,.bbar .url,.bhead i,.smap>div,.chain>div,.chain .flow,.funnel-box,.kpis>div,.seg,.seg button,.gantt .gn i,.gantt .gbar,.waffle i,.legend i,.vcompare .vb.up,.vcompare .vb.down,.lens-tag,.bp-dev,.bp-bar em,.bp-page>img,.bp-row i,.bp-row .bp-btn,.bp-img,.bp-card,.bp-row .bp-fields i,.bp-footer,.bp-box,.dark-panel,.sc-col,.sc-it,.sc-w i,.gauge,.fl-steps li,.fl-steps li i,.ar-it,.rhythm li,.dir,.dir .box,.total,.total .disc,.specs,.spec .pay,.spec .gets span,.terms>div,.final>.box,.final .card-cta,.case,.badge,.shot,.chart,.chart.mini,.spec .plus,.acc-item .ap,.fold-close .btn,.kw-tag,.kc-bars .t,.kc-bars .f){border-radius:0}
+
+/* ── Подписи моноширинным ───────────────────────────────────────────── */
+[data-kp-style=blueprint] :is(.hero-meta,.head .label,.kicker,.cap,.small-cap,.card .n,.tile .n,.metrics .n,.rhythm .n,.chain .n,.xr-cap,.xr-note,.q-panel .qc,.q-list .qn,.acc-item .an,.stage .s-cap,.wide-stage .s-cap,.stage .s-when,.spec h5,.total .lbl,.dark-box .small,.legend,.gantt .gm,.mstrip-l,.fl-t,.ar-l span,.final .outs>span,.final .act .small,.nav,.lbl-acc,.meta,.split>.l,.fold-all .d,.kpis .small,.s-pr span,.bp-box,.lens-tag,.kw-tag,.funnel-lbl,.hero-aside,.tl .when,.row dt,.src){font-family:var(--mono);letter-spacing:.01em}
+[data-kp-style=blueprint] :is(.hero-meta,.head .label,.card .n,.tile .n,.metrics .n,.rhythm .n,.chain .n,.xr-cap,.q-panel .qc,.stage .s-cap,.wide-stage .s-cap,.spec h5,.total .lbl,.dark-box .small,.gantt .gm,.fl-t,.final .outs>span,.final .act .small,.nav,.lbl-acc,.kpis .small,.split>.l){font-size:12px;text-transform:uppercase;letter-spacing:.06em;font-weight:500}
+[data-kp-style=blueprint] .head .label span{text-transform:none;letter-spacing:.01em;font-weight:400;font-size:13px}
+[data-kp-style=blueprint] .nav{font-size:12px}
+[data-kp-style=blueprint] .brand{font-weight:600;letter-spacing:-.01em}
+[data-kp-style=blueprint] .brand span{font-family:var(--mono);font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+
+/* ── Заголовки и цифры ──────────────────────────────────────────────── */
+[data-kp-style=blueprint] .hero h1{font-weight:600;font-size:clamp(42px,7.4vw,128px);line-height:.96;letter-spacing:-.04em}
+[data-kp-style=blueprint] :is(.head h2,.h2){font-weight:600;font-size:clamp(34px,4.6vw,76px);line-height:1;letter-spacing:-.035em}
+[data-kp-style=blueprint] :is(.h3,.card h3,.big-t,.mid,.dcard .nm,.stage .s-nm,.q-list .qt,.q-panel .ql,.chain .t,.kpis .t,.acc-item .at,.acc summary,.final .outs li,.final .card-cta h2,.tagline p,.dark-box .t,.statement,.specs-head .h3,.sc-h b,.case h4,.tl h3,.fold-all .t){font-weight:600;letter-spacing:-.025em}
+[data-kp-style=blueprint] .statement{font-weight:500}
+[data-kp-style=blueprint] :is(.numeral,.stat .v b,.bignums b,.xr-num,.stage .code,.spec .code,.countdown b,.vcompare b,.terms b:not(.w),.total .val,.huge,.big,.proof b,.sc-h i,.g-ring b,.dcard .pr,.stage .s-pr b,.spec-foot b,.dir .sum,.spec .end .price,.price){font-family:var(--mono);font-weight:300;letter-spacing:-.05em}
+[data-kp-style=blueprint] :is(.stat .v b,.bignums b,.countdown b){font-size:clamp(76px,9.4vw,150px)}
+[data-kp-style=blueprint] .proof b{font-size:clamp(48px,6vw,104px)}
+[data-kp-style=blueprint] .xr-num{font-size:clamp(72px,7.6vw,136px)}
+[data-kp-style=blueprint] :is(.total .val,.dcard .pr,.stage .s-pr b,.spec-foot b,.dir .sum){font-weight:400;letter-spacing:-.04em}
+[data-kp-style=blueprint] :is(.numeral,.stage .code,.spec .code,.sc-h i){color:var(--accent)}
+[data-kp-style=blueprint] .band :is(.numeral,.stage .code){color:var(--glow)}
+[data-kp-style=blueprint] .band :is(.stage,.wide-stage) .code{color:var(--c,var(--accent))}
+
+/* ── Шапка ──────────────────────────────────────────────────────────── */
+[data-kp-style=blueprint] .top{background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none}
+[data-kp-style=blueprint] .progress{background:var(--bp-line)}
+
+/* ── Кнопки и метки ─────────────────────────────────────────────────── */
+[data-kp-style=blueprint] .btn{font-family:var(--mono);font-size:13px;font-weight:500;text-transform:uppercase;letter-spacing:.05em;border-color:var(--ink)}
+[data-kp-style=blueprint] .btn.lg{font-size:15px}
+[data-kp-style=blueprint] .btn.lg:hover{box-shadow:none;transform:none}
+[data-kp-style=blueprint] .btn.main{background:var(--ink);border-color:var(--ink);color:#fff}
+[data-kp-style=blueprint] .btn.main:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+[data-kp-style=blueprint] :is(.pill,.chip,.dcard .tag,.badge){font-family:var(--mono);font-size:12px;letter-spacing:.02em;background:transparent;box-shadow:inset 0 0 0 1px color-mix(in srgb,currentColor 40%,transparent)}
+[data-kp-style=blueprint] :is(.pill.key,.chip.on){background:var(--glow);box-shadow:none;color:var(--ink)}
+[data-kp-style=blueprint] .pill.acc{background:transparent;color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+[data-kp-style=blueprint] :is(.pill.acc,.badge)::before{border-radius:0}
+[data-kp-style=blueprint] .pill.solid{background:transparent;color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+[data-kp-style=blueprint] .band :is(.pill:not(.key):not(.line):not(.solid):not(.acc),.chip:not(.on)){background:transparent}
+[data-kp-style=blueprint] .lit .pills .pill{background:transparent}
+[data-kp-style=blueprint] .lens-hint::before{box-shadow:inset 0 0 0 1px var(--accent)}
+
+/* ── Первый экран: размерная линия под заголовком ───────────────────── */
+[data-kp-style=blueprint] .hero h1{position:relative;width:fit-content;max-width:100%;padding-bottom:30px}
+[data-kp-style=blueprint] .hero h1::after{content:"";position:absolute;left:0;right:0;bottom:0;height:13px;border-left:1px solid var(--accent);border-right:1px solid var(--accent);background:linear-gradient(var(--accent),var(--accent)) 0 50%/100% 1px no-repeat}
+[data-kp-style=blueprint] .hero-meta span+span::before{content:"/ ";color:var(--accent)}
+[data-kp-style=blueprint] .hero-meta{gap:8px 24px}
+
+/* ── Разделы — листы: номер, риска на концах линии ──────────────────── */
+[data-kp-style=blueprint] .head{counter-increment:kpsheet;position:relative;border-top-color:var(--bp-line)}
+[data-kp-style=blueprint] .head::before,[data-kp-style=blueprint] .head::after,[data-kp-style=blueprint] .stat::before,[data-kp-style=blueprint] .stat::after,[data-kp-style=blueprint] .proof>div::before,[data-kp-style=blueprint] .proof>div::after{content:"";position:absolute;top:-6px;width:1px;height:11px;background:currentColor}
+[data-kp-style=blueprint] .head::before,[data-kp-style=blueprint] .stat::before,[data-kp-style=blueprint] .proof>div::before{left:0}
+[data-kp-style=blueprint] .head::after,[data-kp-style=blueprint] .stat::after,[data-kp-style=blueprint] .proof>div::after{right:0}
+[data-kp-style=blueprint] .head .label::before{content:"Лист " counter(kpsheet,decimal-leading-zero);color:var(--accent);margin-bottom:6px}
+[data-kp-style=blueprint][lang^=en] .head .label::before{content:"Sheet " counter(kpsheet,decimal-leading-zero)}
+[data-kp-style=blueprint] .band .head .label::before{color:var(--glow)}
+[data-kp-style=blueprint] :is(.stat,.proof>div){position:relative;border-top-color:var(--bp-line)}
+[data-kp-style=blueprint] .split{border-top-style:dashed;border-top-color:var(--bp-line)}
+
+/* ── Карточки: лист бумаги с линией 1 px ────────────────────────────── */
+[data-kp-style=blueprint] :is(.card,.tile,.panel,.gauge,.rhythm li,.sc-col,.chart,.fold-all,.case,.stage,.specs,.terms>div,.dir,.aud-tabs button,.smap>div,.kpis>div){background:#fff;box-shadow:inset 0 0 0 1px var(--bp-line)}
+[data-kp-style=blueprint] :is(.card.line,.panel.line){box-shadow:inset 0 0 0 1px var(--bp-hair)}
+[data-kp-style=blueprint] :is(.card.outline,.panel.outline){background:transparent;box-shadow:inset 0 0 0 1px var(--ink)}
+[data-kp-style=blueprint] :is(.card.accent,.rhythm li.acc,.terms>.acc,.kpis>div:first-child,.smap>div.hl){background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1px var(--accent),inset 0 3px 0 var(--accent);transform:none}
+[data-kp-style=blueprint] :is(.card.accent .n,.card.accent p,.rhythm li.acc .d,.terms>.acc span,.smap>div.hl span){color:var(--mute)}
+[data-kp-style=blueprint] .rhythm li.acc .n{color:var(--accent)}
+/* «светящаяся» карточка поверх плитки или карточки остаётся синькой */
+[data-kp-style=blueprint] :is(.lit,.lit-ink):is(.card,.tile,.panel,.stage){background:var(--lit);box-shadow:none;color:#fff}
+[data-kp-style=blueprint] .lit-ink:is(.card,.tile,.panel,.stage){background:var(--lit-ink)}
+[data-kp-style=blueprint] :is(.lit,.lit-ink,.q-panel,.total,.dark-box,.dark-panel) .numeral{color:var(--glow)}
+/* скругления, заданные прямо в разметке */
+[data-kp-style=blueprint] :is(.sec,.band) [style*="border-radius"]:not([style*="50%"]){border-radius:0!important}
+[data-kp-style=blueprint] .sc-col.key{color:#fff}
+[data-kp-style=blueprint] .sc-col.key{background:var(--lit);box-shadow:none}
+[data-kp-style=blueprint] .sc-it{box-shadow:inset 0 0 0 1px var(--bp-hair)}
+[data-kp-style=blueprint] .sc-col.key .sc-it{background:transparent;box-shadow:inset 0 0 0 1px rgba(255,255,255,.28)}
+[data-kp-style=blueprint] :is(.dir[aria-pressed="true"],.dir.fixed){box-shadow:inset 0 0 0 1px var(--ink),inset 3px 0 0 var(--accent)}
+[data-kp-style=blueprint] .dir{border:0}
+[data-kp-style=blueprint] .dir .box{box-shadow:inset 0 0 0 1px var(--bp-line)}
+[data-kp-style=blueprint] .aud-tabs button[aria-selected="true"]{background:var(--lit-ink);box-shadow:none}
+[data-kp-style=blueprint] .aud-tabs button i{background:var(--accent)}
+[data-kp-style=blueprint] .browser{background:transparent;box-shadow:inset 0 0 0 1px var(--bp-line)}
+[data-kp-style=blueprint] .browser>div{box-shadow:inset 0 0 0 1px var(--bp-hair)}
+[data-kp-style=blueprint] .seg{background:transparent;box-shadow:inset 0 0 0 1px var(--bp-line)}
+[data-kp-style=blueprint] .seg button{font-family:var(--mono);font-size:13px}
+[data-kp-style=blueprint] .seg button[aria-selected="true"]{background:var(--ink);color:#fff;box-shadow:none}
+[data-kp-style=blueprint] .fold-close .btn{background:#fff;box-shadow:inset 0 0 0 1px var(--bp-line)}
+[data-kp-style=blueprint] .shot{box-shadow:inset 0 0 0 1px var(--bp-line)}
+[data-kp-style=blueprint] :is(.spec .pay,.spec .gets span){background:transparent;box-shadow:inset 0 0 0 1px var(--bp-hair);color:var(--ink)}
+[data-kp-style=blueprint] :is(.spec .plus,.acc-item .ap){box-shadow:inset 0 0 0 1px var(--bp-line)}
+[data-kp-style=blueprint] .acc summary::after{border-radius:0;box-shadow:inset 0 0 0 1px var(--bp-line)}
+[data-kp-style=blueprint] :is(.spec.open .plus,.acc-item.open .ap){background:var(--ink);color:#fff}
+[data-kp-style=blueprint] .acc details[open] summary::after{background:var(--ink);color:#fff}
+[data-kp-style=blueprint] .acc-item .ab p,[data-kp-style=blueprint] .acc .a p{color:var(--ink2);border-left:1px solid var(--accent);padding-left:16px}
+[data-kp-style=blueprint] :is(.acc-list,.acc-item,.spec,.specs [data-kp="specs"],.stage .s-end,.q-list,.q-list button){border-color:var(--bp-line)}
+[data-kp-style=blueprint] .gantt .mark.band{background:color-mix(in srgb,var(--accent-l) 70%,transparent)}
+[data-kp-style=blueprint] .gantt .gbar{border-radius:0}
+[data-kp-style=blueprint] :is(.gantt .gn div,.gantt .lane){border-top-color:var(--bp-hair)}
+[data-kp-style=blueprint] .gantt .gcols span{border-left-color:var(--bp-hair)}
+[data-kp-style=blueprint] .bullets li::before,[data-kp-style=blueprint] .stage .how li::before,[data-kp-style=blueprint] .list li::before{border-radius:0}
+[data-kp-style=blueprint] .g-ring .v{stroke-linecap:butt}
+
+/* ── Синька: тёмные поверхности ─────────────────────────────────────── */
+[data-kp-style=blueprint] .band .head{border-top-color:rgba(255,255,255,.45)}
+[data-kp-style=blueprint] .band :is(.card,.panel,.gauge,.chain>div,.funnel-box,.ar-it){background:transparent;box-shadow:inset 0 0 0 1px rgba(255,255,255,.3)}
+[data-kp-style=blueprint] .band .card.key,[data-kp-style=blueprint] .ar-it.key{background:transparent;box-shadow:inset 0 0 0 1px var(--glow),inset 0 3px 0 var(--glow)}
+[data-kp-style=blueprint] .band :is(.card.white,.panel.white,.tile,.stage,.wide-stage,.kpis>div){background:#fff;color:var(--ink);box-shadow:none}
+[data-kp-style=blueprint] .band .kpis>div:first-child{box-shadow:inset 0 3px 0 var(--accent)}
+[data-kp-style=blueprint] .band .fold-close .btn{background:transparent;box-shadow:inset 0 0 0 1px rgba(255,255,255,.4);color:#fff}
+[data-kp-style=blueprint] :is(.q-panel,.total,.dark-box,.dark-panel){background:var(--lit-ink)}
+[data-kp-style=blueprint] .total .disc{background:var(--glow)}
+[data-kp-style=blueprint] .xr-layer{background:var(--bp-sheet),var(--dark-2)}
+[data-kp-style=blueprint] :is(.xr-ring,.lens-ring){border-radius:50%;box-shadow:0 0 0 1px var(--glow)}
+[data-kp-style=blueprint] .dcard .lit-mint{box-shadow:inset 0 0 0 1px var(--bp-line)}
+[data-kp-style=blueprint] .dcard .lit-mint .tag{background:transparent}
+[data-kp-style=blueprint] .lit-mint{box-shadow:inset 0 0 0 1px var(--bp-line)}
+[data-kp-style=blueprint] .mstrip i{background:rgba(255,255,255,.2)}
+[data-kp-style=blueprint] .lit-mint .mstrip i{background:var(--bp-hair)}
+[data-kp-style=blueprint] .lit-mint .mstrip i.on{background:var(--accent)}
+[data-kp-style=blueprint] .chain .flow::after{width:22%;background:var(--glow)}
+[data-kp-style=blueprint] .ar-link i::after{box-shadow:none;border-radius:0}
+[data-kp-style=blueprint] .vcompare .vb.up{background:color-mix(in srgb,var(--glow) 70%,transparent);box-shadow:inset 0 0 0 1px var(--glow)}
+[data-kp-style=blueprint] .vcompare .vb.down{background:transparent;box-shadow:inset 0 0 0 1px rgba(255,255,255,.45)}
+[data-kp-style=blueprint] .after .fl-steps li{background:transparent;color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+[data-kp-style=blueprint] .after .fl-steps li i{background:var(--accent);color:#fff}
+[data-kp-style=blueprint] .band .after .fl-steps li{color:var(--glow);box-shadow:inset 0 0 0 1px var(--glow)}
+[data-kp-style=blueprint] .band .after .fl-steps li i{background:var(--glow);color:var(--ink)}
+[data-kp-style=blueprint] .rings i{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--glow) 70%,transparent)}
+
+/* ── Первый экран: фасад и макет сайта — чертёж ─────────────────────── */
+[data-kp-style=blueprint] .kw-f{background:#fff;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ink) 45%,transparent)}
+[data-kp-style=blueprint] .kw-b{background:var(--bp-blue)}
+[data-kp-style=blueprint] .kw-x{background:var(--bp-sheet),var(--bp-blue)}
+[data-kp-style=blueprint] .kw-x .kw-wall::before{background:none}
+[data-kp-style=blueprint] .kw-o{border-radius:0}
+[data-kp-style=blueprint] .kw-o.hot::after{box-shadow:none;border-radius:0}
+[data-kp-style=blueprint] .kw-ring{box-shadow:0 0 0 1px var(--bp-blue)}
+[data-kp-style=blueprint] :is(.kw-tag,.lens-tag){background:var(--ink);color:#fff;font-size:12px}
+[data-kp-style=blueprint] .bp-dev{box-shadow:0 0 0 1px var(--ink)}
+[data-kp-style=blueprint] .bp-img{background:var(--accent-l)}
+[data-kp-style=blueprint] .bp-hero .bp-img{background:var(--bp-blue)}
+[data-kp-style=blueprint] .bp-x .bp-dev{box-shadow:none}
+
+/* ── Финал: синька со штампом ───────────────────────────────────────── */
+[data-kp-style=blueprint] :is(.final>.box,.final .card-cta){background:var(--lit)}
+[data-kp-style=blueprint] .final .act .pill{background:transparent}
+[data-kp-style=blueprint] .final>.box::after{content:"Документ      КП\A Листов        " counter(kpsheet,decimal-leading-zero) "\A Масштаб       1:1\A Формат        веб";display:block;white-space:pre;margin:clamp(40px,5vw,72px) 0 0 auto;width:min(100%,300px);padding:0 12px;font-family:var(--mono);font-size:12px;line-height:28px;text-transform:uppercase;letter-spacing:.04em;color:var(--on-dark);box-shadow:inset 0 0 0 1px rgba(255,255,255,.55);background:repeating-linear-gradient(180deg,transparent 0 27px,rgba(255,255,255,.35) 27px 28px),linear-gradient(90deg,transparent calc(12px + 13ch),rgba(255,255,255,.35) calc(12px + 13ch) calc(13px + 13ch),transparent calc(13px + 13ch))}
+[data-kp-style=blueprint][lang^=en] .final>.box::after{content:"Document      KP\A Sheets        " counter(kpsheet,decimal-leading-zero) "\A Scale         1:1\A Format        web"}
+[data-kp-style=blueprint] .final .outs{border-top-color:rgba(255,255,255,.45)}
+[data-kp-style=blueprint] .final .btn{border-radius:0}
+
+@media print{
+  [data-kp-style=blueprint] main{background-image:none}
+}

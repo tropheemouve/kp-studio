@@ -1,0 +1,198 @@
+/* kp-studio · стиль «Редакция» (editorial) · by Mindhalla · MIT
+   Для консалтинга, юристов, премиальных услуг.
+   Заголовки и цифры — антиква Playfair Display, текст — гротеск Inter (обе с кириллицей).
+   Узкая колонка, крупные номера разделов, двойная линейка над разделом, карточки без заливок —
+   разделены линейками. Тёмные полосы — тёплый светлый тон. Тёмный цвет остаётся только
+   у итогов и условий (калькулятор, вопросы, тёмный блок), плоский, без свечения.
+   Подключается после kp.css: <html data-kp-style="editorial"> и
+   <link id="kp-style" rel="stylesheet" href="assets/styles/editorial.css"> — их ставит scripts/style.py.
+   Шрифты: https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..800;1,400..800&family=Inter:wght@400..700&display=swap */
+
+/* ── Токены ─────────────────────────────────────────────────────────── */
+html[data-kp-style=editorial]{
+  --font:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --serif:'Playfair Display',Georgia,'Times New Roman',serif;
+  --bg:#fffdf9;
+  --ed-warm:#f4eee4;
+  --ed-rule:color-mix(in srgb,var(--ink) 85%,transparent);
+  --ed-hair:color-mix(in srgb,var(--ink) 16%,transparent);
+  /* светлые значения тёмных токенов — чтобы вернуть их тёмным блокам внутри тёплых полос */
+  --ed-on-dark:var(--on-dark);--ed-on-dark-2:var(--on-dark-2);--ed-on-dark-3:var(--on-dark-3);--ed-on-dark-mute:var(--on-dark-mute);--ed-glow:var(--glow);
+  --lit:transparent;
+  --lit-ink:var(--dark);
+  --lit-mint:transparent;
+  --band:var(--ed-warm);
+}
+[data-kp-style=editorial] body{font-size:17px;counter-reset:kpsec}
+[data-kp-style=editorial] .wrap,[data-kp-style=editorial] .bar,[data-kp-style=editorial] .hero-in,[data-kp-style=editorial] footer.foot{max-width:1400px}
+
+/* Светлые поверхности: тёмные токены становятся тонами чернил */
+[data-kp-style=editorial] :is(.band,.lit,.dcard .face,.final>.box,.final .card-cta,.sc-col.key){
+  --on-dark:var(--ink2);--on-dark-2:var(--ink2);--on-dark-3:var(--mute);--on-dark-mute:var(--mute);--glow:var(--accent);
+  --kb-dot:var(--ink2);--kb-hot:var(--accent);--kb-sep:rgba(28,28,26,.16);--kb-drop:#b9b2a6;
+  color:var(--ink)}
+/* Тёмные блоки — свои светлые тона текста обратно */
+[data-kp-style=editorial] :is(.lit-ink:not(.face),.q-panel,.total,.dark-box,.dark-panel,.xr-layer){
+  --on-dark:var(--ed-on-dark);--on-dark-2:var(--ed-on-dark-2);--on-dark-3:var(--ed-on-dark-3);--on-dark-mute:var(--ed-on-dark-mute);--glow:var(--ed-glow);
+  color:#fff}
+
+/* ── Скругления ─────────────────────────────────────────────────────── */
+[data-kp-style=editorial] :is(:focus-visible,.skip,.btn,.pill,.chip,.card,.tile,.panel,.lit,.lit-ink,.lit-mint,.dcard,.dcard>.face,.dcard .tag,.dark-box,.stage,.wide-stage,.fold-all,.q-panel,.aud-tabs button,.browser,.browser>div,.smap>div,.chain>div,.funnel-box,.kpis>div,.seg,.seg button,.gantt .gbar,.lens-tag,.bp-dev,.dark-panel,.sc-col,.sc-it,.gauge,.fl-steps li,.ar-it,.rhythm li,.dir,.total,.total .disc,.specs,.spec .pay,.spec .gets span,.terms>div,.final>.box,.final .card-cta,.case,.badge,.shot,.chart,.chart.mini,.fold-close .btn,.kw-tag,.vcompare .vb.up,.vcompare .vb.down){border-radius:0}
+
+/* ── Антиква: заголовки и цифры ─────────────────────────────────────── */
+[data-kp-style=editorial] :is(.hero h1,.head h2,.h2,.h3,.statement,.card h3,.big-t,.huge,.mid,.dcard .nm,.stage .s-nm,.q-list .qt,.q-panel .ql,.chain .t,.kpis .t,.acc-item .at,.acc summary,.final .outs li,.final .card-cta h2,.tagline p,.dark-box .t,.specs-head .h3,.sc-h b,.case h4,.tl h3,.fold-all .t,.tile .t,.rhythm .t,.dir .nm,.metrics .t,.chart h3,.aud-tabs button b,.brand,.g-l){font-family:var(--serif);font-weight:400;letter-spacing:-.01em}
+[data-kp-style=editorial] :is(.numeral,.stat .v b,.bignums b,.xr-num,.stage .code,.spec .code,.countdown b,.vcompare b,.terms b,.total .val,.big,.proof b,.sc-h i,.g-ring b,.dcard .pr,.stage .s-pr b,.spec-foot b,.dir .sum,.spec .end .price,.price,.diverge .dv:not(.s)){font-family:var(--serif);font-weight:400;letter-spacing:-.02em;font-variant-numeric:lining-nums tabular-nums}
+[data-kp-style=editorial] .hero h1{font-size:clamp(44px,7.6vw,128px);line-height:1;letter-spacing:-.02em}
+[data-kp-style=editorial] .hero h1 .ln.acc>span,[data-kp-style=editorial] .hero h1 .what{font-style:italic}
+[data-kp-style=editorial] :is(.head h2,.h2){font-size:clamp(36px,4.6vw,76px);line-height:1.04}
+[data-kp-style=editorial] .h3{line-height:1.08}
+[data-kp-style=editorial] .statement{font-size:clamp(26px,2.8vw,44px);line-height:1.18}
+[data-kp-style=editorial] .statement .dim{font-style:italic}
+[data-kp-style=editorial] :is(.card h3,.dcard .nm,.stage .s-nm,.q-list .qt,.acc-item .at,.acc summary,.final .outs li){letter-spacing:-.005em;line-height:1.1}
+[data-kp-style=editorial] :is(.stat .v b,.bignums b,.countdown b){font-size:clamp(80px,9.6vw,156px);line-height:.85}
+[data-kp-style=editorial] :is(.stat .v b.acc,.bignums b.acc){font-style:italic}
+[data-kp-style=editorial] .brand{font-weight:600;font-size:20px}
+[data-kp-style=editorial] .brand span{font-family:var(--font)}
+[data-kp-style=editorial] :is(.dcard .pr,.stage .s-pr b,.dir .sum,.spec-foot b,.total .val){font-weight:500}
+[data-kp-style=editorial] :is(.src,.note,.cap,footer.foot){font-size:13px}
+[data-kp-style=editorial] .src{font-style:italic}
+
+/* ── Шапка ──────────────────────────────────────────────────────────── */
+[data-kp-style=editorial] .top{background:color-mix(in srgb,var(--bg) 94%,transparent);border-bottom:1px solid var(--ed-hair)}
+[data-kp-style=editorial] .progress{background:transparent}
+
+/* ── Разделы: двойная линейка и крупный номер ───────────────────────── */
+[data-kp-style=editorial] .head{counter-increment:kpsec;border-top:4px double var(--ed-rule);padding-top:26px}
+[data-kp-style=editorial] .head .label{font-weight:600;font-size:14px;letter-spacing:.06em;text-transform:uppercase}
+[data-kp-style=editorial] .head .label span{text-transform:none;letter-spacing:0;font-weight:400;font-size:15px}
+[data-kp-style=editorial] .head .label::before{content:counter(kpsec,decimal-leading-zero);display:block;margin-bottom:16px;font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(56px,5.6vw,92px);line-height:.8;letter-spacing:-.02em;text-transform:none;color:var(--accent)}
+[data-kp-style=editorial] .band .head{border-top-color:var(--ed-rule)}
+[data-kp-style=editorial] :is(.stat,.proof>div){border-top:1px solid var(--ed-rule)}
+[data-kp-style=editorial] .split{border-top:1px solid var(--ed-rule)}
+[data-kp-style=editorial] .split>.l,[data-kp-style=editorial] .small-cap{font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ink)}
+/* буквица у первого тезиса */
+[data-kp-style=editorial] .split .statement:first-child::first-letter{float:left;font-size:3.1em;line-height:.82;padding:.06em .1em 0 0;color:var(--accent);font-style:normal}
+[data-kp-style=editorial] .hero-meta{text-transform:uppercase;letter-spacing:.08em;font-size:13px;font-weight:600;color:var(--ink);border-top:1px solid var(--ed-rule);padding-top:12px}
+
+/* ── Кнопки и метки ─────────────────────────────────────────────────── */
+[data-kp-style=editorial] .btn{border-color:var(--ink);font-weight:500;letter-spacing:.01em}
+[data-kp-style=editorial] .btn.lg:hover{box-shadow:none;transform:none}
+[data-kp-style=editorial] .btn.main{background:var(--ink);border-color:var(--ink);color:#fff}
+[data-kp-style=editorial] .btn.main:hover{background:var(--accent);border-color:var(--accent)}
+[data-kp-style=editorial] :is(.band,.lit,.dcard .face,.final>.box) .btn.ghost{background:transparent;border-color:var(--ink);color:var(--ink)}
+[data-kp-style=editorial] :is(.band,.lit,.dcard .face,.final>.box) .btn.ghost:hover{background:var(--ink);color:#fff}
+[data-kp-style=editorial] :is(.pill,.chip,.dcard .tag,.badge){background:transparent;box-shadow:inset 0 0 0 1px var(--ed-hair);color:inherit;font-size:13px}
+[data-kp-style=editorial] .band :is(.pill:not(.key):not(.line):not(.solid):not(.acc),.chip:not(.on)),[data-kp-style=editorial] :is(.lit .pills .pill,.final .act .pill,.q-panel .pill){background:transparent}
+[data-kp-style=editorial] .pill.line{box-shadow:inset 0 0 0 1px var(--ed-hair);color:var(--ink2)}
+[data-kp-style=editorial] :is(.pill.key,.chip.on,.pill.solid){background:transparent;box-shadow:inset 0 0 0 1px var(--accent);color:var(--accent);font-weight:600}
+[data-kp-style=editorial] .pill.acc{background:transparent;box-shadow:inset 0 0 0 1px var(--accent)}
+[data-kp-style=editorial] .q-panel .pill{box-shadow:inset 0 0 0 1px rgba(255,255,255,.3);color:#fff}
+[data-kp-style=editorial] .q-panel .pill.key{background:var(--ed-glow);color:var(--ink);box-shadow:none}
+[data-kp-style=editorial] .lens-hint::before{box-shadow:inset 0 0 0 1px var(--accent)}
+
+/* ── Карточки: без заливок, линейка сверху ──────────────────────────── */
+[data-kp-style=editorial] :is(.grid,.stages,.kpis,.terms,.scope,.gauges,.rhythm,.dirs-grid,.chain,.flex,.calc,.aud-wrap){column-gap:clamp(16px,1.7vw,24px);row-gap:clamp(28px,3vw,40px)}
+[data-kp-style=editorial] :is(.card,.tile,.panel,.gauge,.rhythm li,.sc-col,.chart,.stage,.wide-stage,.case,.kpis>div,.terms>div,.chain>div,.funnel-box,.lit,.lit-mint,.dcard>.face,.band .card,.band .panel,.band .tile,.band .gauge,.band .stage,.band .card.white,.band .panel.white){background:transparent;box-shadow:none;color:var(--ink);border-top:1px solid var(--ed-rule);padding-left:0;padding-right:0;padding-bottom:0}
+[data-kp-style=editorial] :is(.card,.tile,.panel,.gauge,.rhythm li,.stage,.kpis>div,.terms>div,.chain>div,.lit,.lit-mint){padding-top:20px}
+[data-kp-style=editorial] :is(.lit,.card.key,.card.accent,.rhythm li.acc,.terms>.acc,.kpis>div:first-child,.sc-col.key,.band .card.key){border-top:3px solid var(--accent)}
+[data-kp-style=editorial] :is(.card.accent,.rhythm li.acc,.terms>.acc){background:transparent;color:var(--ink)}
+[data-kp-style=editorial] :is(.card.accent .n,.card.accent p,.rhythm li.acc .d,.terms>.acc span){color:var(--mute)}
+[data-kp-style=editorial] .rhythm li.acc .n{color:var(--accent)}
+[data-kp-style=editorial] .band .card.key{background:transparent;box-shadow:none}
+[data-kp-style=editorial] .rings{display:none}
+[data-kp-style=editorial] :is(.card.line,.panel.line,.card.outline,.panel.outline){background:transparent;box-shadow:none}
+[data-kp-style=editorial] .stage .s-end{border-top-color:var(--ed-hair)}
+[data-kp-style=editorial] .wide-stage{padding-top:28px}
+[data-kp-style=editorial] .sc-col{padding:18px 0 0}
+[data-kp-style=editorial] .sc-col.key{background:transparent}
+[data-kp-style=editorial] .sc-col.key .sc-h span,[data-kp-style=editorial] .sc-col.key .sc-it p{color:var(--mute)}
+[data-kp-style=editorial] .sc-it,[data-kp-style=editorial] .sc-col.key .sc-it{background:transparent;border-top:1px solid var(--ed-hair);padding:14px 0}
+[data-kp-style=editorial] .sc-col.key .sc-w i{background:var(--line)}
+[data-kp-style=editorial] .sc-col.key .sc-w i.on{background:var(--accent)}
+[data-kp-style=editorial] .fold-all{background:transparent;border-top:1px solid var(--ed-rule);border-bottom:1px solid var(--ed-rule);padding-left:0;padding-right:0}
+[data-kp-style=editorial] .fold-close .btn{background:transparent;box-shadow:inset 0 0 0 1px var(--ed-hair)}
+[data-kp-style=editorial] .band .fold-close .btn{background:transparent;color:var(--ink)}
+[data-kp-style=editorial] .mstrip i{background:var(--ed-hair)}
+[data-kp-style=editorial] .mstrip i.on,[data-kp-style=editorial] .lit-ink .mstrip i.on,[data-kp-style=editorial] .lit-mint .mstrip i.on{background:var(--accent)}
+[data-kp-style=editorial] .dcard .foot-row,[data-kp-style=editorial] .dcard .lit-mint .foot-row{border-top-color:var(--ed-hair)}
+[data-kp-style=editorial] :is(.dcard .lit .ds,.dcard .lit-ink .ds,.dcard .lit-mint .ds){color:var(--ink2)}
+[data-kp-style=editorial] .dcard>.face{padding-top:22px}
+[data-kp-style=editorial] .dcard .numeral{color:var(--accent);font-style:italic}
+[data-kp-style=editorial] .band .numeral{color:var(--accent)}
+[data-kp-style=editorial] .chain .flow{background:var(--ed-hair)}
+[data-kp-style=editorial] .chain .flow::after{width:20%;background:var(--accent)}
+[data-kp-style=editorial] .funnel-box{padding-top:20px}
+[data-kp-style=editorial] .kpis>div:first-child{background:transparent}
+[data-kp-style=editorial] .vcompare .base{background:var(--ed-rule)}
+[data-kp-style=editorial] .vcompare .vb.up{background:var(--accent)}
+[data-kp-style=editorial] .vcompare .vb.down{background:var(--ed-hair)}
+[data-kp-style=editorial] .band .gauge{box-shadow:none}
+[data-kp-style=editorial] .band .g-ring .tr{stroke:var(--ed-hair)}
+[data-kp-style=editorial] .g-ring .v{stroke-linecap:butt}
+[data-kp-style=editorial] .band .fl-row{border-top-color:var(--ed-hair)}
+[data-kp-style=editorial] .band .before .fl-steps li{box-shadow:inset 0 0 0 1px var(--ed-hair);color:var(--mute)}
+[data-kp-style=editorial] .band .before .fl-steps li i{background:transparent}
+[data-kp-style=editorial] .fl-steps li{border-radius:0}
+[data-kp-style=editorial] :is(.after .fl-steps li,.band .after .fl-steps li){background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--accent)}
+[data-kp-style=editorial] :is(.after .fl-steps li i,.band .after .fl-steps li i){background:var(--accent);color:#fff}
+[data-kp-style=editorial] .dash-list li::before{color:var(--accent)}
+[data-kp-style=editorial] .smap>div{background:transparent;box-shadow:inset 0 0 0 1px var(--ed-hair)}
+[data-kp-style=editorial] .smap>div.hl{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--accent),inset 0 3px 0 var(--accent);transform:none}
+[data-kp-style=editorial] .smap>div.hl span{color:var(--mute)}
+[data-kp-style=editorial] .browser{background:transparent;box-shadow:inset 0 0 0 1px var(--ed-hair)}
+[data-kp-style=editorial] .browser>div{box-shadow:none}
+[data-kp-style=editorial] .aud-tabs button{background:transparent;box-shadow:none;border-top:1px solid var(--ed-hair)}
+[data-kp-style=editorial] .aud-tabs button[aria-selected="true"]{background:transparent;color:var(--ink);border-top-color:var(--accent)}
+[data-kp-style=editorial] .aud-tabs button[aria-selected="true"] span{color:var(--mute)}
+[data-kp-style=editorial] .aud-tabs button i{background:var(--accent)}
+[data-kp-style=editorial] .seg{background:transparent;box-shadow:inset 0 0 0 1px var(--ed-hair)}
+[data-kp-style=editorial] .seg button[aria-selected="true"]{background:var(--ink);color:#fff;box-shadow:none}
+[data-kp-style=editorial] .gantt .mark.band{background:color-mix(in srgb,var(--ed-warm) 85%,transparent)}
+[data-kp-style=editorial] :is(.gantt .gn div,.gantt .lane){border-top-color:var(--ed-hair)}
+[data-kp-style=editorial] .gantt .gcols span{border-left-color:var(--ed-hair)}
+[data-kp-style=editorial] .dir{background:transparent;border:0;border-top:1px solid var(--ed-hair);padding-left:0;padding-right:0}
+[data-kp-style=editorial] :is(.dir[aria-pressed="true"],.dir.fixed){background:transparent;border-top-color:var(--ink)}
+[data-kp-style=editorial] .dir .box{border-radius:0}
+[data-kp-style=editorial] :is(.specs,.chart){background:transparent;box-shadow:none;border-top:1px solid var(--ed-rule);padding-left:0;padding-right:0}
+[data-kp-style=editorial] :is(.spec .pay,.spec .gets span){background:transparent;box-shadow:inset 0 0 0 1px var(--ed-hair);color:var(--ink)}
+[data-kp-style=editorial] :is(.spec .plus,.acc-item .ap){box-shadow:inset 0 0 0 1px var(--ed-hair)}
+[data-kp-style=editorial] :is(.spec.open .plus,.acc-item.open .ap){background:var(--ink);color:#fff}
+[data-kp-style=editorial] .acc details[open] summary::after{background:var(--ink);color:#fff}
+[data-kp-style=editorial] .acc-item .ab p,[data-kp-style=editorial] .acc .a p{color:var(--ink2);font-family:var(--serif);font-style:italic}
+[data-kp-style=editorial] .q-list .qt{font-size:clamp(24px,2.6vw,40px)}
+
+/* ── Тёмные блоки: плоские, без свечения ────────────────────────────── */
+[data-kp-style=editorial] :is(.q-panel,.total,.dark-box,.dark-panel,.lit-ink:not(.face)){background:var(--dark)}
+[data-kp-style=editorial] .total .disc{background:var(--ed-glow)}
+[data-kp-style=editorial] .xr-layer{background:var(--dark-2)}
+[data-kp-style=editorial] :is(.xr-ring,.lens-ring){box-shadow:0 0 0 1px var(--ed-glow)}
+[data-kp-style=editorial] .ar-link i::after{box-shadow:none}
+[data-kp-style=editorial] .dcard .tag{background:transparent}
+
+/* ── Первый экран ───────────────────────────────────────────────────── */
+[data-kp-style=editorial] .hero.vis::after{background:linear-gradient(to top,var(--bg) 0%,color-mix(in srgb,var(--bg) 88%,transparent) 20%,transparent 50%),linear-gradient(to right,var(--bg) 0%,color-mix(in srgb,var(--bg) 60%,transparent) 22%,transparent 46%)}
+[data-kp-style=editorial] .kw-f{background:var(--ed-warm);box-shadow:none}
+[data-kp-style=editorial] .kw-b{background:var(--accent)}
+[data-kp-style=editorial] .kw-x{background:var(--dark)}
+[data-kp-style=editorial] .kw-x .kw-wall::before{background:none}
+[data-kp-style=editorial] .kw-o{border-radius:0}
+[data-kp-style=editorial] .kw-o.hot::after{box-shadow:none}
+[data-kp-style=editorial] .kw-ring{box-shadow:0 0 0 1px var(--ink)}
+[data-kp-style=editorial] :is(.kw-tag,.lens-tag){background:var(--ink);color:#fff}
+[data-kp-style=editorial] .bp-dev{box-shadow:0 0 0 1px var(--ed-hair)}
+[data-kp-style=editorial] .bp-img{background:var(--ed-warm)}
+[data-kp-style=editorial] .bp-hero .bp-img{background:var(--accent)}
+
+/* ── Финал: тёплый лист ─────────────────────────────────────────────── */
+[data-kp-style=editorial] :is(.final>.box,.final .card-cta){max-width:1400px;background:var(--ed-warm);border-top:4px double var(--ed-rule)}
+[data-kp-style=editorial] .final .outs{border-top-color:var(--ed-hair)}
+[data-kp-style=editorial] .final .outs>span{font-size:14px;letter-spacing:.06em;text-transform:uppercase}
+[data-kp-style=editorial] .final .outs li.dim{color:var(--mute2);font-style:italic}
+[data-kp-style=editorial] .final .go>a:not(.btn){color:var(--ink)}
+[data-kp-style=editorial] .final .go>a:not(.btn):hover{color:var(--accent)}
+[data-kp-style=editorial] .final .btn{background:var(--ink);border-color:var(--ink);color:#fff}
+[data-kp-style=editorial] .final .btn:hover{background:var(--accent);border-color:var(--accent)}
+[data-kp-style=editorial] footer.foot{border-top:1px solid var(--ed-hair);margin-top:clamp(56px,7vw,96px);padding-top:40px}
+
+/* скругления, заданные прямо в разметке */
+[data-kp-style=editorial] :is(.sec,.band) [style*="border-radius"]:not([style*="50%"]){border-radius:0!important}

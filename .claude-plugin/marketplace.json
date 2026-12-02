@@ -1,0 +1,23 @@
+{
+  "name": "mindhalla",
+  "owner": {
+    "name": "Mindhalla"
+  },
+  "metadata": {
+    "description": "Скиллы Mindhalla для Claude Code",
+    "version": "1.5.0"
+  },
+  "plugins": [
+    {
+      "name": "kp-studio",
+      "source": "./plugins/kp-studio",
+      "description": "Коммерческие предложения под конкретного клиента: исследование, фирменные цвета, пресеты под услугу, текст, расчёт, публикация на Firebase. by Mindhalla",
+      "version": "1.5.0",
+      "author": {
+        "name": "Mindhalla"
+      },
+      "license": "MIT",
+      "category": "productivity"
+    }
+  ]
+}

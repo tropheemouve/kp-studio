@@ -1,0 +1,187 @@
+/* kp-studio · стиль «Плакат» (poster) · by Mindhalla · MIT
+   Для брендов с сильным цветом и креативных агентств.
+   Швейцарская сетка, плотный гротеск Onest 800, плоские поля фирменного цвета во всю ширину,
+   контрастные блоки цвет / белый / чёрный. Без градиентов и теней, углы прямые.
+   Поле — сам фирменный цвет (--brand из brand.py); у страниц, собранных раньше, — цвет кнопок --fill.
+   Подключается после kp.css: <html data-kp-style="poster"> и
+   <link id="kp-style" rel="stylesheet" href="assets/styles/poster.css"> — их ставит scripts/style.py.
+   Шрифт: https://fonts.googleapis.com/css2?family=Onest:wght@100..900&display=swap */
+
+/* ── Токены ─────────────────────────────────────────────────────────── */
+html[data-kp-style=poster]{
+  --ps-field:var(--brand,var(--fill));
+  --ps-on:var(--on-brand,var(--on-fill));
+  --ps-black:var(--dark);
+  --ps-rule:var(--ink);
+  /* тёмные токены как есть — чтобы вернуть их чёрным блокам внутри цветных полей */
+  --ps-on-dark:var(--on-dark);--ps-on-dark-2:var(--on-dark-2);--ps-on-dark-3:var(--on-dark-3);--ps-on-dark-mute:var(--on-dark-mute);--ps-glow:var(--glow);
+  --lit:var(--ps-field);
+  --lit-ink:var(--ps-black);
+  --lit-mint:var(--accent-l);
+  --band:var(--ps-field);
+}
+[data-kp-style=poster] body{counter-reset:kpsec}
+
+/* Цветное поле: текст цветом «на бренде» */
+[data-kp-style=poster] :is(.band,.lit,.final>.box,.final .card-cta,.sc-col.key,.hero.vis){
+  --on-dark:var(--ps-on);--on-dark-2:var(--ps-on);--on-dark-3:color-mix(in srgb,var(--ps-on) 84%,transparent);--on-dark-mute:color-mix(in srgb,var(--ps-on) 78%,transparent);--glow:var(--ps-on);
+  color:var(--ps-on)}
+/* Чёрные блоки и каждая вторая полоса */
+[data-kp-style=poster] :is(.band:nth-child(even of .band),.lit-ink,.q-panel,.total,.dark-box,.dark-panel,.xr-layer){
+  --on-dark:var(--ps-on-dark);--on-dark-2:var(--ps-on-dark-2);--on-dark-3:var(--ps-on-dark-3);--on-dark-mute:var(--ps-on-dark-mute);--glow:var(--ps-glow);
+  color:#fff}
+[data-kp-style=poster] .band:nth-child(even of .band){background:var(--ps-black)}
+
+/* ── Скругления: прямые углы ────────────────────────────────────────── */
+[data-kp-style=poster] :is(:focus-visible,.skip,.btn,.pill,.chip,.card,.tile,.panel,.lit,.lit-ink,.lit-mint,.dcard,.dcard>.face,.dcard .tag,.mstrip i,.dark-box,.stage,.wide-stage,.fold-all,.q-panel,.aud-tabs button,.browser,.browser>div,.bbar .url,.bhead i,.smap>div,.chain>div,.chain .flow,.funnel-box,.kpis>div,.seg,.seg button,.gantt .gn i,.gantt .gbar,.waffle i,.legend i,.vcompare .vb.up,.vcompare .vb.down,.lens-tag,.bp-dev,.bp-bar em,.bp-page>img,.bp-row i,.bp-row .bp-btn,.bp-img,.bp-card,.bp-row .bp-fields i,.bp-footer,.bp-box,.dark-panel,.sc-col,.sc-it,.sc-w i,.gauge,.fl-steps li,.fl-steps li i,.ar-it,.rhythm li,.dir,.dir .box,.total,.total .disc,.specs,.spec .pay,.spec .gets span,.terms>div,.final>.box,.final .card-cta,.case,.badge,.shot,.chart,.chart.mini,.spec .plus,.acc-item .ap,.fold-close .btn,.kw-tag){border-radius:0}
+[data-kp-style=poster] .acc summary::after{border-radius:0}
+
+/* ── Плотный гротеск ────────────────────────────────────────────────── */
+[data-kp-style=poster] .hero h1{font-weight:800;font-size:clamp(44px,8.4vw,150px);line-height:.9;letter-spacing:-.055em}
+[data-kp-style=poster] :is(.head h2,.h2){font-weight:800;font-size:clamp(36px,5.2vw,90px);line-height:.92;letter-spacing:-.05em}
+[data-kp-style=poster] :is(.h3,.card h3,.big-t,.mid,.dcard .nm,.stage .s-nm,.q-list .qt,.q-panel .ql,.chain .t,.kpis .t,.acc-item .at,.acc summary,.final .outs li,.final .card-cta h2,.tagline p,.dark-box .t,.specs-head .h3,.sc-h b,.case h4,.tl h3,.fold-all .t,.tile .t,.rhythm .t,.dir .nm,.metrics .t,.aud-tabs button b){font-weight:750;letter-spacing:-.035em}
+[data-kp-style=poster] .statement{font-weight:750;letter-spacing:-.04em;line-height:1.02}
+[data-kp-style=poster] :is(.numeral,.stat .v b,.bignums b,.xr-num,.stage .code,.spec .code,.countdown b,.vcompare b,.terms b,.total .val,.huge,.big,.proof b,.sc-h i,.g-ring b,.dcard .pr,.stage .s-pr b,.spec-foot b,.dir .sum,.price){font-weight:800;letter-spacing:-.06em}
+[data-kp-style=poster] :is(.stat .v b,.bignums b,.countdown b){font-size:clamp(84px,10.4vw,172px);line-height:.8}
+[data-kp-style=poster] :is(.head .label,.hero-meta,.kicker,.small-cap,.split>.l,.final .outs>span,.card .n,.tile .n,.metrics .n,.rhythm .n,.chain .n,.stage .s-cap,.wide-stage .s-cap,.spec h5,.lbl-acc,.fl-t,.kpis .small){font-weight:800;text-transform:uppercase;letter-spacing:.04em;font-size:13px}
+[data-kp-style=poster] .head .label span{font-weight:500;text-transform:none;letter-spacing:0;font-size:15px}
+[data-kp-style=poster] .brand{font-weight:800;letter-spacing:-.03em}
+[data-kp-style=poster] .nav{font-weight:600}
+
+/* ── Шапка ──────────────────────────────────────────────────────────── */
+[data-kp-style=poster] .top{background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none}
+[data-kp-style=poster] .progress{height:4px;background:var(--ink)}
+[data-kp-style=poster] .progress i{background:var(--ps-field)}
+
+/* ── Разделы: толстая линейка и номер ───────────────────────────────── */
+[data-kp-style=poster] .head{counter-increment:kpsec;border-top:6px solid var(--ps-rule);padding-top:18px}
+[data-kp-style=poster] .head .label::before{content:counter(kpsec,decimal-leading-zero);font-size:clamp(40px,3.6vw,60px);line-height:.85;letter-spacing:-.05em;margin-bottom:10px}
+[data-kp-style=poster] .band .head{border-top-color:currentColor}
+[data-kp-style=poster] :is(.stat,.proof>div){border-top:6px solid var(--ps-rule)}
+[data-kp-style=poster] .split{border-top:2px solid var(--ps-rule)}
+
+/* ── Кнопки и метки ─────────────────────────────────────────────────── */
+[data-kp-style=poster] .btn{border-width:2px;font-weight:700}
+[data-kp-style=poster] .btn.lg:hover{box-shadow:none;transform:none}
+[data-kp-style=poster] .btn.main{background:var(--ps-field);border-color:var(--ps-field);color:var(--ps-on)}
+[data-kp-style=poster] .btn.main:hover{background:var(--ink);border-color:var(--ink);color:#fff}
+[data-kp-style=poster] .btn.ghost{border-color:currentColor;color:inherit}
+[data-kp-style=poster] .btn.ghost:hover{background:var(--ps-on);color:var(--ps-field)}
+[data-kp-style=poster] .band:nth-child(even of .band) .btn.ghost:hover,[data-kp-style=poster] .lit-ink .btn.ghost:hover{background:#fff;color:var(--ink)}
+[data-kp-style=poster] :is(.pill,.chip,.dcard .tag,.badge){font-weight:600}
+[data-kp-style=poster] .pill{background:var(--soft2)}
+[data-kp-style=poster] :is(.pill.key,.chip.on){background:var(--ink);color:#fff}
+[data-kp-style=poster] :is(.band,.lit,.final>.box) :is(.pill.key,.chip.on){background:var(--ps-on);color:var(--ps-field)}
+[data-kp-style=poster] :is(.band:nth-child(even of .band),.lit-ink,.q-panel,.total) :is(.pill.key,.chip.on){background:var(--ps-field);color:var(--ps-on)}
+[data-kp-style=poster] .pill.acc{background:var(--accent-l)}
+[data-kp-style=poster] .pill.solid{background:var(--ps-field);color:var(--ps-on)}
+[data-kp-style=poster] .pill.line{box-shadow:inset 0 0 0 2px color-mix(in srgb,currentColor 55%,transparent);color:inherit;background:transparent}
+[data-kp-style=poster] :is(.band .pill:not(.key):not(.line):not(.solid):not(.acc),.lit .pills .pill,.final .act .pill,.dcard .tag){background:color-mix(in srgb,var(--ps-on) 16%,transparent)}
+[data-kp-style=poster] :is(.band:nth-child(even of .band) .pill:not(.key):not(.line):not(.solid):not(.acc),.q-panel .pill:not(.key),.lit-ink .tag){background:rgba(255,255,255,.12)}
+[data-kp-style=poster] .dcard .lit-mint .tag{background:#fff}
+
+/* ── Карточки: белые с чёрной рамкой, цвет и чёрный — плоские ───────── */
+[data-kp-style=poster] :is(.card,.tile,.panel,.gauge,.sc-col,.chart,.stage,.wide-stage,.case,.specs,.terms>div,.kpis>div,.fold-all,.dir,.aud-tabs button,.smap>div){background:#fff;box-shadow:inset 0 0 0 2px var(--ink);color:var(--ink)}
+[data-kp-style=poster] .rhythm li{background:var(--soft2)}
+/* «светящаяся» карточка поверх плитки или карточки остаётся полем цвета */
+[data-kp-style=poster] .lit:is(.card,.tile,.panel,.stage){background:var(--lit);box-shadow:none;color:var(--ps-on)}
+[data-kp-style=poster] .lit-ink:is(.card,.tile,.panel,.stage){background:var(--lit-ink);box-shadow:none;color:#fff}
+/* скругления, заданные прямо в разметке */
+[data-kp-style=poster] :is(.sec,.band) [style*="border-radius"]:not([style*="50%"]){border-radius:0!important}
+[data-kp-style=poster] :is(.card.line,.panel.line){box-shadow:inset 0 0 0 2px var(--line)}
+[data-kp-style=poster] :is(.card.accent,.rhythm li.acc,.terms>.acc,.smap>div.hl){background:var(--ps-field);color:var(--ps-on);box-shadow:none;transform:none}
+[data-kp-style=poster] :is(.card.accent .n,.card.accent p,.rhythm li.acc .n,.rhythm li.acc .d,.terms>.acc span,.smap>div.hl span){color:var(--ps-on)}
+[data-kp-style=poster] .kpis>div:first-child{background:var(--ps-field);color:var(--ps-on);box-shadow:none}
+[data-kp-style=poster] .sc-col.key{background:var(--ps-field);box-shadow:none}
+[data-kp-style=poster] .sc-col.key .sc-it{background:color-mix(in srgb,var(--ps-on) 14%,transparent)}
+[data-kp-style=poster] .sc-it{background:var(--soft2)}
+[data-kp-style=poster] .band :is(.card,.panel,.gauge,.chain>div,.funnel-box){background:transparent;box-shadow:inset 0 0 0 2px color-mix(in srgb,currentColor 40%,transparent);color:inherit}
+[data-kp-style=poster] .band .card.key{background:var(--ps-black);box-shadow:none;color:#fff;--on-dark:var(--ps-on-dark);--on-dark-2:var(--ps-on-dark-2);--on-dark-3:var(--ps-on-dark-3);--glow:var(--ps-glow)}
+[data-kp-style=poster] .band:nth-child(even of .band) .card.key{background:var(--ps-field);color:var(--ps-on);--on-dark:var(--ps-on);--on-dark-2:var(--ps-on);--on-dark-3:var(--ps-on);--glow:var(--ps-on)}
+[data-kp-style=poster] .band :is(.card.white,.panel.white,.tile,.stage,.wide-stage,.kpis>div){background:#fff;color:var(--ink);box-shadow:none}
+[data-kp-style=poster] .band .kpis>div:first-child{background:var(--ps-black);color:#fff}
+[data-kp-style=poster] .band:nth-child(even of .band) .kpis>div:first-child{background:var(--ps-field);color:var(--ps-on)}
+[data-kp-style=poster] .band .fold-close .btn{background:transparent;box-shadow:inset 0 0 0 2px color-mix(in srgb,currentColor 50%,transparent);color:inherit}
+[data-kp-style=poster] .fold-close .btn{background:var(--soft2)}
+[data-kp-style=poster] .band .numeral{color:inherit}
+[data-kp-style=poster] .rings{display:none}
+[data-kp-style=poster] :is(.dir[aria-pressed="true"],.dir.fixed){box-shadow:inset 0 0 0 2px var(--ink),inset 8px 0 0 var(--ps-field)}
+[data-kp-style=poster] .dir{border:0;box-shadow:inset 0 0 0 2px var(--line)}
+[data-kp-style=poster] .aud-tabs button[aria-selected="true"]{background:var(--ps-black);color:#fff;box-shadow:none}
+[data-kp-style=poster] .aud-tabs button i{background:var(--ps-field);height:6px}
+[data-kp-style=poster] .browser{background:var(--ink)}
+[data-kp-style=poster] .browser>div{box-shadow:none}
+[data-kp-style=poster] .seg{background:var(--soft2)}
+[data-kp-style=poster] .seg button[aria-selected="true"]{background:var(--ink);color:#fff;box-shadow:none}
+[data-kp-style=poster] :is(.spec .pay,.spec .gets span){background:var(--soft2);color:var(--ink)}
+[data-kp-style=poster] :is(.spec .plus,.acc-item .ap){box-shadow:inset 0 0 0 2px var(--ink)}
+[data-kp-style=poster] .acc summary::after{box-shadow:inset 0 0 0 2px var(--ink)}
+[data-kp-style=poster] :is(.spec.open .plus,.acc-item.open .ap){background:var(--ps-field);color:var(--ps-on)}
+[data-kp-style=poster] .acc details[open] summary::after{background:var(--ps-field);color:var(--ps-on)}
+[data-kp-style=poster] .acc-item .ab p,[data-kp-style=poster] .acc .a p{color:var(--ink);font-weight:500}
+[data-kp-style=poster] :is(.acc-list,.acc-item,.acc details){border-color:var(--ink)}
+[data-kp-style=poster] .acc-item{border-top-width:2px}
+[data-kp-style=poster] .gantt .mark.band{background:var(--accent-l)}
+[data-kp-style=poster] .gantt .gbar{border-radius:0}
+[data-kp-style=poster] .bullets li::before,[data-kp-style=poster] .stage .how li::before,[data-kp-style=poster] .list li::before{border-radius:0}
+[data-kp-style=poster] .g-ring .v{stroke-linecap:butt}
+[data-kp-style=poster] .g-ring circle{stroke-width:14}
+[data-kp-style=poster] .mstrip i{background:color-mix(in srgb,currentColor 22%,transparent)}
+[data-kp-style=poster] .mstrip i.on{background:currentColor}
+[data-kp-style=poster] .lit-mint .mstrip i.on{background:var(--ink)}
+[data-kp-style=poster] .dcard .foot-row{border-top:2px solid color-mix(in srgb,currentColor 35%,transparent)}
+[data-kp-style=poster] .chain .flow{background:color-mix(in srgb,currentColor 22%,transparent)}
+[data-kp-style=poster] .chain .flow::after{width:30%;background:currentColor}
+[data-kp-style=poster] .ar-link i::after{box-shadow:none;border-radius:0}
+[data-kp-style=poster] .vcompare .vb.up{background:var(--glow)}
+[data-kp-style=poster] .vcompare .vb.down{background:color-mix(in srgb,currentColor 30%,transparent)}
+[data-kp-style=poster] .vcompare .base{background:currentColor}
+[data-kp-style=poster] .after .fl-steps li{background:var(--ps-field);color:var(--ps-on)}
+[data-kp-style=poster] .band .after .fl-steps li{background:var(--ps-on);color:var(--ps-field)}
+[data-kp-style=poster] .band .after .fl-steps li i{background:color-mix(in srgb,var(--ps-field) 20%,transparent)}
+
+/* ── Чёрные блоки и линза ───────────────────────────────────────────── */
+[data-kp-style=poster] :is(.q-panel,.total,.dark-box,.dark-panel){background:var(--ps-black)}
+[data-kp-style=poster] .total .disc{background:var(--ps-field);color:var(--ps-on)}
+[data-kp-style=poster] .xr-layer{background:var(--ps-black)}
+[data-kp-style=poster] :is(.xr-ring,.lens-ring){box-shadow:0 0 0 2px var(--ps-glow)}
+
+/* ── Первый экран: поле фирменного цвета ────────────────────────────── */
+[data-kp-style=poster] .hero.vis{background:var(--ps-field)}
+[data-kp-style=poster] .hero.vis::after{background:linear-gradient(to top,var(--ps-field) 0%,color-mix(in srgb,var(--ps-field) 88%,transparent) 22%,transparent 50%),linear-gradient(to right,var(--ps-field) 0%,color-mix(in srgb,var(--ps-field) 60%,transparent) 22%,transparent 46%)}
+[data-kp-style=poster] .hero.vis :is(.hero-meta,.hero-aside,.hero-low p,.hero-price,.hero-low .hero-price,.lens-hint){color:var(--ps-on)}
+[data-kp-style=poster] .hero.vis :is(h1 .ln.acc>span,h1 .what,.hero-price b){color:var(--ps-on)}
+[data-kp-style=poster] .hero.vis h1{color:var(--ps-on)}
+[data-kp-style=poster] .hero.vis h1 .ln.acc>span{display:inline-block;max-width:100%;background:var(--ps-black);color:#fff;padding:0 .08em .02em;margin-left:-.08em}
+[data-kp-style=poster] .hero-meta{font-weight:800;text-transform:uppercase;letter-spacing:.04em;font-size:13px}
+[data-kp-style=poster] .hero.vis .lens-hint::before{box-shadow:inset 0 0 0 2px var(--ps-on)}
+[data-kp-style=poster] .hero.vis .hero-price b{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px}
+[data-kp-style=poster] .kw-f{background:color-mix(in srgb,var(--ps-on) 13%,transparent);box-shadow:none}
+[data-kp-style=poster] .kw-b{background:var(--ps-black)}
+[data-kp-style=poster] .kw-x{background:var(--ps-black)}
+[data-kp-style=poster] .kw-x .kw-wall::before{background:none}
+[data-kp-style=poster] .kw-o{border-radius:0;box-shadow:inset 0 0 0 1px color-mix(in srgb,#fff 35%,transparent)}
+[data-kp-style=poster] .kw-o.hot{background:var(--ps-field)}
+[data-kp-style=poster] .kw-o.hot::after{box-shadow:none;border-radius:0;background:#fff}
+[data-kp-style=poster] .kw-ring{box-shadow:0 0 0 2px var(--ps-black)}
+[data-kp-style=poster] :is(.kw-tag,.lens-tag){background:var(--ps-black);color:#fff;font-weight:600}
+/* макет сайта на первом экране — контуром по цветному полю, чтобы белый заголовок поверх него читался */
+[data-kp-style=poster] .hero-vis>.bp-scene .bp-dev{background:color-mix(in srgb,var(--ps-on) 10%,transparent);box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--ps-on) 45%,transparent)}
+[data-kp-style=poster] .hero-vis>.bp-scene :is(.bp-row i,.bp-bar span i,.bp-row .bp-fields i){background:color-mix(in srgb,var(--ps-on) 28%,transparent);box-shadow:none}
+[data-kp-style=poster] .hero-vis>.bp-scene :is(.bp-row .bp-logo,.bp-row .bp-h){background:color-mix(in srgb,var(--ps-on) 55%,transparent)}
+[data-kp-style=poster] .hero-vis>.bp-scene :is(.bp-row .bp-btn,.bp-hero .bp-img,.bp-footer){background:var(--ps-black)}
+[data-kp-style=poster] .hero-vis>.bp-scene :is(.bp-img,.bp-card){background:color-mix(in srgb,var(--ps-on) 12%,transparent)}
+[data-kp-style=poster] .hero-vis>.bp-scene .bp-bar{border-bottom-color:color-mix(in srgb,var(--ps-on) 25%,transparent)}
+[data-kp-style=poster] .hero-vis>.bp-scene .bp-bar em{background:color-mix(in srgb,var(--ps-on) 15%,transparent);color:var(--ps-on)}
+[data-kp-style=poster] .hero-vis>.bp-scene .bp-page>img{opacity:.35}
+
+/* ── Финал: поле во всю ширину ──────────────────────────────────────── */
+[data-kp-style=poster] .final{padding-left:0;padding-right:0}
+[data-kp-style=poster] :is(.final>.box,.final .card-cta){max-width:none;border-radius:0;background:var(--ps-field)}
+[data-kp-style=poster] .final .outs{border-top:6px solid currentColor}
+[data-kp-style=poster] .final .outs li{font-weight:800;letter-spacing:-.05em}
+[data-kp-style=poster] .final .outs li.dim{color:color-mix(in srgb,var(--ps-on) 62%,transparent)}
+[data-kp-style=poster] .final .go>a:not(.btn){color:var(--ps-on)}
+[data-kp-style=poster] .final .btn{background:var(--ps-black);border-color:var(--ps-black);color:#fff}
+[data-kp-style=poster] .final .btn:hover{background:#fff;border-color:#fff;color:var(--ink)}
+[data-kp-style=poster] .final .act .small{color:var(--ps-on)}

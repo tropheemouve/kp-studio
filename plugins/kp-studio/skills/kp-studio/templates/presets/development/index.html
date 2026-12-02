@@ -1,0 +1,619 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- kp-studio · пресет «Разработка» · by Mindhalla
+     Для предложений по разработке сайта, сервиса, личного кабинета, интеграций.
+     Демо-данные: компания «Тёплый контур» и разработчик Дмитрий Орлов вымышлены, цифры — пример.
+     Первый экран — пример. Для каждого клиента придумайте свой по references/hero.md.
+     Агент заменяет весь текст и данные блоков (JSON внутри data-kb) и удаляет meta kp-demo. -->
+<meta name="kp-demo" content="1">
+<meta name="kp-preset" content="development">
+<title>Тёплый контур&nbsp;— сайт и&nbsp;кабинет дилера</title>
+<meta name="description" content="Предложение по разработке: новый сайт с расчётом окна, кабинет дилера и обмен с 1С. Январь — июнь 2027.">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="«Тёплый контур» — сайт, кабинет дилера и обмен с 1С">
+<meta property="og:description" content="Три модуля, оплата по этапам, демо каждые две недели.">
+<meta property="og:image" content="img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%233b7a67'/%3E%3Ctext x='32' y='44' font-family='Arial' font-size='34' font-weight='700' fill='%23fff' text-anchor='middle'%3EК%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@100..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/kp.css">
+</head>
+<body>
+<a class="skip" href="#main">Перейти к&nbsp;содержанию</a>
+
+<header class="top">
+  <div class="bar">
+    <a class="brand" href="#top">Дмитрий Орлов <span>× Тёплый контур</span></a>
+    <nav class="nav" aria-label="Разделы">
+      <a class="opt3" href="#brief">Коротко</a>
+      <a class="opt3" href="#process">Процесс</a>
+      <a class="opt3" href="#scope">Приоритеты</a>
+      <a class="opt" href="#mod-1">Сайт</a>
+      <a class="opt" href="#mod-2">Кабинет</a>
+      <a class="opt" href="#mod-3">1С</a>
+      <a class="opt2" href="#plan">График</a>
+      <a class="opt2" href="#com">Связь</a>
+      <a href="#price">Стоимость</a>
+    </nav>
+  </div>
+  <div class="progress"><i></i></div>
+</header>
+
+<main id="main">
+
+<!-- ПЕРВЫЙ ЭКРАН — ПРИМЕР. Сайт в перспективе, под линзой его каркас: разделы, данные, аналитика.
+     "shot": "img/site.png" — вместо макета показать скриншот текущего сайта клиента (scripts/shot.sh).
+     Для каждого КП придумайте свой первый экран по references/hero.md. -->
+<section class="hero vis" id="top">
+  <div class="hero-vis" data-kb="blueprint"><script type="application/json">
+    {"url":"teply-kontur.example","tag":"Внутри: каркас и данные",
+     "rows":[
+       {"k":"nav","h":1,"t":"Шапка","note":"меню · телефон · расчёт"},
+       {"k":"hero","h":4,"t":"Первый экран","note":"кнопка «Рассчитать окно» → конфигуратор","key":true},
+       {"k":"cards","h":3,"cols":3,"t":"Каталог","note":"цены и остатки из 1С"},
+       {"k":"form","h":2,"t":"Расчёт окна","note":"заявка → CRM · цель в Метрике","key":true},
+       {"k":"footer","h":1,"t":"Подвал","note":"объекты · документы · контакты"}]}
+  </script></div>
+  <div class="hero-in">
+    <div class="hero-meta" data-hero="fade"><span>Коммерческое предложение</span><span>Январь&nbsp;— июнь 2027</span></div>
+    <div>
+      <h1><span class="ln"><span data-hero="line">Сайт и&nbsp;кабинет дилера.</span></span><span class="ln acc"><span data-hero="line">Сначала&nbsp;— прототип.</span></span></h1>
+      <div class="hero-low">
+        <!-- цена на первом экране: сумма из #kp-data (data-kp-v), рядом — за что она и как платить.
+             Если первый экран показывает будущий сайт клиента, скажите это в подзаголовке: «…, как на этой странице» -->
+        <div class="hero-copy">
+          <p data-hero="fade">Новый сайт с&nbsp;расчётом окна, кабинет для&nbsp;дилеров и&nbsp;обмен с&nbsp;1С. Каждые две недели показываю, что готово.</p>
+          <p class="hero-price" data-hero="fade"><b><data data-kp-v="package" data-fmt="short">1,2&nbsp;млн&nbsp;₽</data></b> за&nbsp;три модуля, оплата по&nbsp;этапам</p>
+        </div>
+        <div class="hero-aside" data-hero="fade"><span class="lens-hint">Наведите на&nbsp;сайт&nbsp;— под&nbsp;ним каркас</span><span>Для&nbsp;Сергея Петровича · подготовил Дмитрий, декабрь 2026</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- КОРОТКО: модули проекта, каждый можно заказать отдельно -->
+<section class="wrap sec" id="brief" data-nav="brief">
+  <div class="head">
+    <div class="label">Коротко<span class="on-hover">Наведите на&nbsp;карточку&nbsp;— под&nbsp;ней данные</span><span class="on-touch">Нажмите на&nbsp;карточку&nbsp;— под&nbsp;ней данные</span></div>
+    <div class="title"><h2><span class="ln"><span data-m="line">Три модуля, каждый работает и&nbsp;сам по&nbsp;себе.</span></span></h2></div>
+  </div>
+
+  <div class="dirs-grid" data-mg="110">
+    <div data-m="up" style="display:flex"><div class="dcard" data-xr="170" style="flex:1">
+      <div class="face lit">
+        <div class="top-row"><span class="numeral">01</span><span class="tag">Основа</span></div>
+        <div class="nm">Сайт и&nbsp;каталог</div>
+        <p class="ds">Каталог с&nbsp;ценами и&nbsp;расчётом окна онлайн. Заявка приходит с&nbsp;размерами и&nbsp;источником.</p>
+        <div><div data-kb="mstrip" data-labels="Янв Фев Мар Апр Май Июн" data-on="0-4"></div>
+          <div class="foot-row"><span class="pr" data-kp-v="dir:site">640&nbsp;тыс&nbsp;₽</span><a href="#mod-1">Подробнее →</a></div></div>
+      </div>
+      <div class="xr-layer" aria-hidden="true"><div class="xr-cap"><span>Данные · текущий сайт</span><span>Демо-данные</span></div><div><div class="xr-num">64%</div><div class="xr-txt">Пример: доля посетителей с&nbsp;телефона, а&nbsp;сайт на&nbsp;нём неудобен.</div></div><div class="xr-note">Замените данными Метрики клиента.</div></div>
+      <div class="xr-ring"></div>
+    </div></div>
+    <div data-m="up" style="display:flex"><div class="dcard" data-xr="170" style="flex:1">
+      <div class="face lit-ink">
+        <div class="top-row"><span class="numeral">02</span><span class="tag">Для&nbsp;дилеров</span></div>
+        <div class="nm">Кабинет дилера</div>
+        <p class="ds">Дилер сам собирает заказ, видит цены, остатки и&nbsp;статус. Без&nbsp;звонков и&nbsp;Excel.</p>
+        <div><div data-kb="mstrip" data-labels="Янв Фев Мар Апр Май Июн" data-on="2-5"></div>
+          <div class="foot-row"><span class="pr" data-kp-v="dir:dealer">420&nbsp;тыс&nbsp;₽</span><a href="#mod-2">Подробнее →</a></div></div>
+      </div>
+      <div class="xr-layer" aria-hidden="true"><div class="xr-cap"><span>Данные · заказы дилеров</span><span>Демо-данные</span></div><div><div class="xr-num">40&nbsp;мин</div><div class="xr-txt">Пример: столько уходит у&nbsp;менеджера на&nbsp;один заказ дилера.</div></div><div class="xr-note">После&nbsp;— около пяти минут.</div></div>
+      <div class="xr-ring"></div>
+    </div></div>
+    <div data-m="up" style="display:flex"><div class="dcard" data-xr="170" style="flex:1">
+      <div class="face lit-mint">
+        <div class="top-row"><span class="numeral">03</span><span class="tag">Обмен данными</span></div>
+        <div class="nm">Интеграция с&nbsp;1С</div>
+        <p class="ds">Цены и&nbsp;остатки приходят на&nbsp;сайт сами, заказы уходят в&nbsp;1С без&nbsp;ручного ввода.</p>
+        <div><div data-kb="mstrip" data-labels="Янв Фев Мар Апр Май Июн" data-on="1,3-5"></div>
+          <div class="foot-row"><span class="pr" data-kp-v="dir:erp">260&nbsp;тыс&nbsp;₽</span><a href="#mod-3">Подробнее →</a></div></div>
+      </div>
+      <div class="xr-layer" aria-hidden="true"><div class="xr-cap"><span>Данные · остатки</span><span>Демо-данные</span></div><div><div class="xr-num">15&nbsp;мин</div><div class="xr-txt">Пример: как часто обновятся остатки. Сейчас&nbsp;— раз в&nbsp;день, вручную.</div></div><div class="xr-note">Заказ на&nbsp;отсутствующий профиль больше не&nbsp;примут.</div></div>
+      <div class="xr-ring"></div>
+    </div></div>
+  </div>
+
+  <div class="stats" data-mg="120">
+    <div class="stat" data-m="up"><div class="v"><b data-m="count" data-to="6">6</b><span>месяцев</span></div><p>Январь&nbsp;— июнь 2027</p></div>
+    <div class="stat" data-m="up"><div class="v"><b class="acc" data-m="count" data-to="1.2" data-dec="1" data-kp-v="package" data-fmt="mln">1,2</b><span>млн&nbsp;₽</span></div><p>За&nbsp;три модуля пакетом. По&nbsp;отдельности&nbsp;— <data data-kp-v="all" data-fmt="short">1,32&nbsp;млн&nbsp;₽</data>. Лицензии и&nbsp;хостинг&nbsp;— отдельно.</p></div>
+    <div class="stat" data-m="up"><div class="v"><b data-m="count" data-to="12">12</b><span>демо</span></div><p>Каждые две недели показываю готовое на&nbsp;тестовой версии сайта.</p></div>
+  </div>
+
+  <div class="split">
+    <div class="l">Из&nbsp;чего исходим</div>
+    <div class="r">
+      <p class="statement" data-m="up">Заказчики выбирают окна на&nbsp;сайте, дилеры заказывают по&nbsp;телефону. <span class="dim">Оба пути держатся на&nbsp;менеджерах и&nbsp;ручном вводе в&nbsp;1С.</span></p>
+      <div class="small-cap" style="margin-top:36px">Что сделаю</div>
+      <div class="grid s tight" style="margin-top:14px" data-mg="90">
+        <div class="tile" data-m="up"><span class="n">01</span><span class="t">Прототип, который можно потрогать до&nbsp;дизайна</span></div>
+        <div class="tile" data-m="up"><span class="n">02</span><span class="t">Сайт и&nbsp;кабинет, которые Вы обновляете сами</span></div>
+        <div class="tile" data-m="up"><span class="n">03</span><span class="t">Обмен с&nbsp;1С без&nbsp;ручного ввода</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="fold-all">
+    <div><div class="t">Ниже&nbsp;— подробности по&nbsp;разделам.</div><div class="d">Связь и&nbsp;стоимость открыты сразу. Остальные разделы свёрнуты&nbsp;— откройте те, что нужны.</div></div>
+    <button type="button" class="btn" data-fold-all><span data-l>Развернуть все разделы</span><span class="ic">+</span></button>
+  </div>
+</section>
+
+<!-- ПРОЦЕСС -->
+<section class="band" id="process" data-fold data-nav="">
+  <div class="wrap">
+    <div class="head">
+      <div class="label">Процесс<span>Одинаковый для&nbsp;каждого модуля</span></div>
+      <div class="title">
+        <h2><span class="ln"><span data-m="line">Прототип, дизайн, разработка, запуск.</span></span></h2>
+        <p>Код пишем после того, как Вы покликали прототип и&nbsp;согласились. Так дешевле менять решения.</p>
+        <div class="fold-actions"><button type="button" class="btn ghost" data-fold-btn><span data-l>Подробнее</span><span class="ic">+</span></button></div>
+      </div>
+    </div>
+    <div class="fold-body"><div class="fold-inner">
+      <div class="grid s" data-mg="90">
+        <div class="card" data-m="up" style="min-height:300px"><span class="numeral m">01</span><div class="push"><h3>Аналитика</h3><p style="margin-top:10px">Кто приходит на&nbsp;сайт, что ищет, где теряется. Что нужно дилерам и&nbsp;менеджерам.</p></div><div class="pills"><span class="pill line">Результат: список задач сайта</span></div></div>
+        <div class="card" data-m="up" style="min-height:300px"><span class="numeral m">02</span><div class="push"><h3>Прототип</h3><p style="margin-top:10px">Кликабельная схема всех страниц. Здесь меняем всё, что угодно.</p></div><div class="pills"><span class="pill line">Результат: прототип</span><span class="pill key">Утверждаем до&nbsp;дизайна</span></div></div>
+        <div class="card" data-m="up" style="min-height:300px"><span class="numeral m">03</span><div class="push"><h3>Дизайн</h3><p style="margin-top:10px">Главные страницы на&nbsp;компьютере и&nbsp;телефоне в&nbsp;вашем фирменном стиле.</p></div><div class="pills"><span class="pill line">Результат: макеты</span></div></div>
+        <div class="card" data-m="up" style="min-height:300px"><span class="numeral m">04</span><div class="push"><h3>Разработка</h3><p style="margin-top:10px">Короткими отрезками по&nbsp;две недели, каждый заканчивается демо.</p></div><div class="pills"><span class="pill line">Результат: тестовая версия</span><span class="pill key">Демо каждые две недели</span></div></div>
+        <div class="card" data-m="up" style="min-height:300px"><span class="numeral m">05</span><div class="push"><h3>Запуск</h3><p style="margin-top:10px">Перенос на&nbsp;рабочий адрес, проверка заявок и&nbsp;обмена, обучение сотрудников.</p></div><div class="pills"><span class="pill line">Результат: работающий сайт</span></div></div>
+        <div class="card" data-m="up" style="min-height:300px"><span class="numeral m">06</span><div class="push"><h3>Гарантия</h3><p style="margin-top:10px">Месяц после запуска исправляю ошибки бесплатно.</p></div><div class="pills"><span class="pill line">Результат: спокойный первый месяц</span></div></div>
+      </div>
+      <div class="fold-close"><button type="button" class="btn" data-fold-close>Свернуть раздел <span>↑</span></button></div>
+    </div></div>
+  </div>
+</section>
+
+<!-- ПРИОРИТЕТЫ И ЦЕЛЕВЫЕ ПОКАЗАТЕЛИ -->
+<section class="wrap sec" id="scope" data-fold data-nav="">
+  <div class="head">
+    <div class="label">Приоритеты<span>И&nbsp;как поймём, что получилось</span></div>
+    <div class="title">
+      <h2><span class="ln"><span data-m="line">Сначала главное, остальное&nbsp;— по&nbsp;данным.</span></span></h2>
+      <p data-m="up">В&nbsp;первую версию входит то, без&nbsp;чего не&nbsp;запускаемся. Остальное добавляем, когда увидим, чем пользуются.</p>
+      <div class="fold-actions"><button type="button" class="btn" data-fold-btn><span data-l>Подробнее</span><span class="ic">+</span></button></div>
+    </div>
+  </div>
+  <div class="fold-body"><div class="fold-inner">
+    <div style="margin-top:clamp(40px,5vw,72px)" data-kb="scope"><script type="application/json">
+      {"cols":[
+        {"t":"Первая версия","sub":"без этого не запускаемся","key":true,"items":[
+          {"t":"Каталог с фильтрами","w":3,"why":"Главный раздел: по нему выбирают окна"},
+          {"t":"Расчёт окна онлайн","w":4,"why":"Заявка приходит с размерами, а не просто звонок"},
+          {"t":"Объекты и документы","w":2,"why":"Для застройщиков и тендерных комиссий"},
+          {"t":"Аналитика и цели","w":1,"why":"Без неё не понять, что работает"}]},
+        {"t":"Желательно","sub":"если хватит времени","items":[
+          {"t":"Сравнение профилей","w":2,"why":"Помогает выбрать без звонка"},
+          {"t":"Расчёт доставки","w":2,"why":"Частый вопрос менеджерам"},
+          {"t":"Онлайн-чат","w":1}]},
+        {"t":"Потом","sub":"после запуска, по данным","items":[
+          {"t":"Кабинет покупателя","w":4},
+          {"t":"Оплата на сайте","w":3},
+          {"t":"Английская версия","w":2}]}],
+       "legend":"Трудоёмкость — от одного до пяти делений. Состав первой версии утверждаем на прототипе."}
+    </script></div>
+    <div class="sub-head"><div class="lbl-acc">Целевые показатели</div><h3 class="h3">Что проверим после запуска.</h3></div>
+    <div class="after-head" data-kb="gauges"><script type="application/json">
+      {"items":[
+        {"p":0.9,"text":"90 из 100","label":"Оценка скорости от Google","note":"на телефоне: главная и каталог"},
+        {"p":0.5,"text":"≤ 2 с","label":"Загрузка первого экрана","note":"на мобильном интернете"},
+        {"p":1,"text":"100%","label":"Заявок с источником","note":"каждая заявка в CRM с меткой канала"},
+        {"p":0.25,"text":"15 мин","label":"Обновление остатков","note":"пример: сейчас — раз в день вручную"}]}
+    </script></div>
+    <div class="fold-close"><button type="button" class="btn" data-fold-close>Свернуть раздел <span>↑</span></button></div>
+  </div></div>
+</section>
+
+<!-- МОДУЛЬ 01: САЙТ -->
+<section class="wrap sec" id="mod-1" data-fold data-nav="">
+  <div class="head">
+    <div class="label">Модуль 01<span>Январь&nbsp;— май · <data data-kp-v="dir:site">640&nbsp;тыс&nbsp;₽</data></span></div>
+    <div class="title">
+      <h2><span class="ln"><span data-m="line">Сайт и&nbsp;каталог</span></span></h2>
+      <p data-m="up">Сайт, на&nbsp;котором каждый посетитель находит своё: частный заказчик&nbsp;— расчёт, застройщик&nbsp;— объекты, проектировщик&nbsp;— узлы.</p>
+      <div class="pills"><span class="pill">1.1 Прототип · январь</span><span class="pill">1.2 Дизайн · февраль</span><span class="pill">1.3 Разработка · март&nbsp;— апрель</span><span class="pill">1.4 Запуск · май</span></div>
+      <div class="fold-actions"><button type="button" class="btn" data-fold-btn><span data-l>Подробнее</span><span class="ic">+</span></button></div>
+    </div>
+  </div>
+  <div class="fold-body"><div class="fold-inner">
+    <div class="sub-head" style="margin-top:clamp(40px,5vw,72px)"><div class="lbl-acc">Кто приходит на&nbsp;сайт</div><h3 class="h3">Четыре посетителя, четыре разных пути.</h3></div>
+    <div class="after-head" data-kb="sitemap"><script type="application/json">
+      {"url":"teply-kontur.example","badge":"HTTPS · хостинг в РФ","brand":"Тёплый контур",
+       "blocks":[
+         {"k":"cat","t":"Каталог","sub":"Профили, стеклопакеты","area":"1 / 1 / 3 / 3"},
+         {"k":"calc","t":"Расчёт окна","sub":"Размеры → цена","area":"1 / 3 / 2 / 5"},
+         {"k":"obj","t":"Объекты","sub":"Фото и адреса","area":"2 / 3 / 3 / 4"},
+         {"k":"docs","t":"Документы","sub":"Сертификаты, допуски","area":"2 / 4 / 3 / 5"},
+         {"k":"pro","t":"Проектировщикам","sub":"Узлы, BIM","area":"3 / 1 / 4 / 2"},
+         {"k":"dealer","t":"Вход для дилеров","sub":"Кабинет","area":"3 / 2 / 4 / 3"},
+         {"k":"lead","t":"Заявка","sub":"В CRM с источником","area":"3 / 3 / 4 / 5"}],
+       "audiences":[
+         {"n":"Частный заказчик","need":"Хочет понять цену","hl":["cat","calc","lead"]},
+         {"n":"Застройщик","need":"Проверяет опыт","hl":["obj","docs","lead"]},
+         {"n":"Проектировщик","need":"Ищет узлы","hl":["pro","cat","docs"]},
+         {"n":"Дилер","need":"Делает заказ","hl":["dealer","cat"]}]}
+    </script></div>
+
+    <div class="sub-head"><div class="lbl-acc">Этапы</div><h3 class="h3">Четыре этапа. Код&nbsp;— после утверждённого прототипа.</h3></div>
+    <div class="stages after-head" data-mg="110">
+      <div class="stage" data-tg data-m="up">
+        <div class="s-top"><span class="code">1.1</span><div class="s-pr"><b data-kp-v="stage:1.1">120&nbsp;тыс&nbsp;₽</b><span>100–140&nbsp;тыс&nbsp;₽</span></div></div>
+        <div><div class="s-nm">Аналитика и&nbsp;прототип</div><div class="s-when">Январь · 3&nbsp;недели</div></div>
+        <div><div class="s-cap">Что сдаю</div><div class="pills"><span class="pill">Разбор текущего сайта</span><span class="pill">Кликабельный прототип</span><span class="pill">Состав первой версии</span></div></div>
+        <div class="how"><div><ul><li>Метрика и&nbsp;записи сессий: кто приходит и&nbsp;где теряется</li><li>Интервью с&nbsp;тремя менеджерами и&nbsp;двумя дилерами</li><li>Прототип всех страниц на&nbsp;компьютере и&nbsp;телефоне</li></ul></div></div>
+        <div class="s-end"><span>Этап сдан, когда Вы утвердили прототип</span><button type="button" class="btn small" data-tg-btn data-open="Как работаю" data-close="Свернуть"><span data-l>Как работаю</span><span class="ic">+</span></button></div>
+      </div>
+      <div class="stage" data-tg data-m="up">
+        <div class="s-top"><span class="code">1.2</span><div class="s-pr"><b data-kp-v="stage:1.2">160&nbsp;тыс&nbsp;₽</b><span>140–180&nbsp;тыс&nbsp;₽</span></div></div>
+        <div><div class="s-nm">Дизайн</div><div class="s-when">Февраль · 3&nbsp;недели</div></div>
+        <div><div class="s-cap">Что сдаю</div><div class="pills"><span class="pill">Макеты главных страниц</span><span class="pill">Версии для&nbsp;телефона</span><span class="pill">Набор элементов</span></div></div>
+        <div class="how"><div><ul><li>Главная, каталог, карточка, расчёт, объекты</li><li>Две итерации правок</li><li>Набор элементов, из&nbsp;которого собираются остальные страницы</li></ul></div></div>
+        <div class="s-end"><span>50% в&nbsp;начале этапа, 50% после сдачи</span><button type="button" class="btn small" data-tg-btn data-open="Как работаю" data-close="Свернуть"><span data-l>Как работаю</span><span class="ic">+</span></button></div>
+      </div>
+      <div class="stage" data-tg data-m="up">
+        <div class="s-top"><span class="code">1.3</span><div class="s-pr"><b data-kp-v="stage:1.3">280&nbsp;тыс&nbsp;₽</b><span>250–310&nbsp;тыс&nbsp;₽</span></div></div>
+        <div><div class="s-nm">Разработка и&nbsp;наполнение</div><div class="s-when">Март&nbsp;— апрель · 6&nbsp;недель</div></div>
+        <div><div class="s-cap">Что сдаю</div><div class="pills"><span class="pill">Тестовая версия сайта</span><span class="pill">Расчёт окна</span><span class="pill">Каталог с&nbsp;данными</span></div></div>
+        <div class="how"><div><ul><li>Три отрезка по&nbsp;две недели, каждый&nbsp;— с&nbsp;демо</li><li>Формы заявок связаны с&nbsp;CRM и&nbsp;Метрикой</li><li>Перенос текстов, фото и&nbsp;документов</li></ul></div></div>
+        <div class="s-end"><span>Оплата по&nbsp;итогам демо: половина в&nbsp;начале, половина в&nbsp;конце</span><button type="button" class="btn small" data-tg-btn data-open="Как работаю" data-close="Свернуть"><span data-l>Как работаю</span><span class="ic">+</span></button></div>
+      </div>
+      <div class="stage" data-tg data-m="up">
+        <div class="s-top"><span class="code">1.4</span><div class="s-pr"><b data-kp-v="stage:1.4">80&nbsp;тыс&nbsp;₽</b><span>70–90&nbsp;тыс&nbsp;₽</span></div></div>
+        <div><div class="s-nm">Запуск и&nbsp;обучение</div><div class="s-when">Май · 2&nbsp;недели</div></div>
+        <div><div class="s-cap">Что сдаю</div><div class="pills"><span class="pill">Сайт на&nbsp;рабочем адресе</span><span class="pill">Инструкция</span><span class="pill">Обучение</span></div></div>
+        <div class="how"><div><ul><li>Перенос на&nbsp;рабочий адрес: старые адреса ведут на&nbsp;новые страницы, проверяю, как Яндекс видит сайт</li><li>Проверка заявок и&nbsp;целей на&nbsp;реальных данных</li><li>Обучение двух сотрудников</li></ul></div></div>
+        <div class="s-end"><span>Месяц гарантии после запуска</span><button type="button" class="btn small" data-tg-btn data-open="Как работаю" data-close="Свернуть"><span data-l>Как работаю</span><span class="ic">+</span></button></div>
+      </div>
+    </div>
+    <div class="fold-close"><button type="button" class="btn" data-fold-close>Свернуть раздел <span>↑</span></button></div>
+  </div></div>
+</section>
+
+<!-- МОДУЛЬ 02: КАБИНЕТ ДИЛЕРА (тёмная полоса) -->
+<section class="band" id="mod-2" data-fold data-nav="">
+  <div class="wrap">
+    <div class="head">
+      <div class="label">Модуль 02<span>Март&nbsp;— июнь · <data data-kp-v="dir:dealer">420&nbsp;тыс&nbsp;₽</data></span></div>
+      <div class="title">
+        <h2><span class="ln"><span data-m="line">Кабинет дилера</span></span></h2>
+        <p data-m="up">Дилер собирает заказ сам: видит свои цены, остатки и&nbsp;статус. Менеджер занимается продажами, а&nbsp;не перепечатыванием заказов.</p>
+        <div class="pills"><span class="pill">2.1 Прототип · март</span><span class="pill">2.2 Разработка · апрель&nbsp;— май</span><span class="pill key">2.3 Запуск с&nbsp;тремя дилерами · июнь</span></div>
+        <div class="fold-actions"><button type="button" class="btn ghost" data-fold-btn><span data-l>Подробнее</span><span class="ic">+</span></button></div>
+      </div>
+    </div>
+    <div class="fold-body"><div class="fold-inner">
+      <div style="margin-top:clamp(40px,5vw,72px)" data-kb="flow"><script type="application/json">
+        {"before":{"t":"Сейчас","total":"≈ 40 минут менеджера на заказ · пример","steps":["Дилер звонит менеджеру","Менеджер ищет остатки в 1С","Считает цену в Excel","Отправляет счёт почтой","Дилер подтверждает","Менеджер вносит заказ в 1С","Статус — по телефону"]},
+         "after":{"t":"После","total":"≈ 5 минут, без менеджера","steps":["Дилер собирает заказ в кабинете","Цена и остатки — из 1С","Заказ и статус — в кабинете"]}}
+      </script></div>
+      <div class="stages" style="margin-top:12px" data-mg="110">
+        <div class="stage" data-tg data-m="up">
+          <div class="s-top"><span class="code">2.1</span><div class="s-pr"><b data-kp-v="stage:2.1">80&nbsp;тыс&nbsp;₽</b><span>70–90&nbsp;тыс&nbsp;₽</span></div></div>
+          <div><div class="s-nm">Прототип кабинета</div><div class="s-when">Март · 2&nbsp;недели</div></div>
+          <div><div class="s-cap">Что сдаю</div><div class="pills"><span class="pill">Сценарии дилера</span><span class="pill">Кликабельный прототип</span></div></div>
+          <div class="how"><div><ul><li>Интервью с&nbsp;тремя дилерами: как заказывают сейчас</li><li>Права доступа: цены и&nbsp;скидки для&nbsp;каждого дилера</li></ul></div></div>
+          <div class="s-end"><span>Утверждаем вместе с&nbsp;двумя дилерами</span><button type="button" class="btn small" data-tg-btn data-open="Как работаю" data-close="Свернуть"><span data-l>Как работаю</span><span class="ic">+</span></button></div>
+        </div>
+        <div class="stage" data-tg data-m="up">
+          <div class="s-top"><span class="code">2.2</span><div class="s-pr"><b data-kp-v="stage:2.2">280&nbsp;тыс&nbsp;₽</b><span>250–320&nbsp;тыс&nbsp;₽</span></div></div>
+          <div><div class="s-nm">Разработка кабинета</div><div class="s-when">Апрель&nbsp;— май · 5&nbsp;недель</div></div>
+          <div><div class="s-cap">Что сдаю</div><div class="pills"><span class="pill">Заказ, счёт, статус</span><span class="pill">История заказов</span><span class="pill">Документы для&nbsp;скачивания</span></div></div>
+          <div class="how"><div><ul><li>Корзина с&nbsp;ценами дилера и&nbsp;остатками</li><li>Счёт формируется автоматически</li><li>Статусы приходят из&nbsp;1С</li></ul></div></div>
+          <div class="s-end"><span>Демо каждые две недели</span><button type="button" class="btn small" data-tg-btn data-open="Как работаю" data-close="Свернуть"><span data-l>Как работаю</span><span class="ic">+</span></button></div>
+        </div>
+        <div class="stage" data-tg data-m="up">
+          <div class="s-top"><span class="code">2.3</span><div class="s-pr"><b data-kp-v="stage:2.3">60&nbsp;тыс&nbsp;₽</b><span>50–70&nbsp;тыс&nbsp;₽</span></div></div>
+          <div><div class="s-nm">Запуск кабинета</div><div class="s-when">Июнь · 2&nbsp;недели</div></div>
+          <span class="pill acc" style="align-self:flex-start">Сначала с&nbsp;тремя дилерами</span>
+          <div><div class="s-cap">Что сдаю</div><div class="pills"><span class="pill">Кабинет для&nbsp;всех дилеров</span><span class="pill">Инструкция для&nbsp;дилера</span></div></div>
+          <div class="how"><div><ul><li>Неделя работы с&nbsp;тремя дилерами, правки по&nbsp;их замечаниям</li><li>Подключение остальных дилеров и&nbsp;рассылка инструкции</li></ul></div></div>
+          <div class="s-end"><span>Месяц гарантии после запуска</span><button type="button" class="btn small" data-tg-btn data-open="Как работаю" data-close="Свернуть"><span data-l>Как работаю</span><span class="ic">+</span></button></div>
+        </div>
+      </div>
+      <div class="fold-close"><button type="button" class="btn" data-fold-close>Свернуть раздел <span>↑</span></button></div>
+    </div></div>
+  </div>
+</section>
+
+<!-- МОДУЛЬ 03: ИНТЕГРАЦИЯ -->
+<section class="wrap sec" id="mod-3" data-fold data-nav="">
+  <div class="head">
+    <div class="label">Модуль 03<span>Февраль&nbsp;— июнь · <data data-kp-v="dir:erp">260&nbsp;тыс&nbsp;₽</data></span></div>
+    <div class="title">
+      <h2><span class="ln"><span data-m="line">Интеграция с&nbsp;1С</span></span></h2>
+      <p data-m="up">Сайт, кабинет и&nbsp;1С работают с&nbsp;одними данными. Цены и&nbsp;остатки обновляются сами, заказы попадают в&nbsp;учёт без&nbsp;перепечатывания.</p>
+      <div class="pills"><span class="pill">3.1 Обследование · февраль</span><span class="pill">3.2 Каталог и&nbsp;остатки · апрель</span><span class="pill">3.3 Заказы и&nbsp;статусы · май</span></div>
+      <div class="fold-actions"><button type="button" class="btn" data-fold-btn><span data-l>Подробнее</span><span class="ic">+</span></button></div>
+    </div>
+  </div>
+  <div class="fold-body"><div class="fold-inner">
+    <div class="dark-panel" data-m="up">
+      <div class="cap"><span>Как связаны системы</span><span>Точки&nbsp;— потоки данных</span></div>
+      <div data-kb="arch"><script type="application/json">
+        {"layers":[
+          {"t":"Кто пользуется","items":[{"t":"Покупатель","sub":"сайт, телефон"},{"t":"Дилер","sub":"кабинет"},{"t":"Менеджер","sub":"CRM и 1С"}]},
+          {"t":"Что делаю","items":[{"t":"Сайт и каталог","sub":"система, которую Вы обновляете сами","key":true},{"t":"Кабинет дилера","sub":"заказы, счета, статусы","key":true}]},
+          {"t":"Обмен данными","items":[{"t":"Обмен с 1С","sub":"каталог, цены, остатки — каждые 15 минут; заказы — сразу","key":true}]},
+          {"t":"Ваши системы","items":[{"t":"1С: Управление торговлей","sub":"цены, остатки, заказы"},{"t":"CRM","sub":"заявки с сайта"},{"t":"Яндекс Метрика","sub":"цели и источники"}]}]}
+      </script></div>
+    </div>
+    <div class="stages" style="margin-top:12px" data-mg="110">
+      <div class="stage" data-tg data-m="up" style="--c:var(--accent-d)">
+        <div class="s-top"><span class="code">3.1</span><div class="s-pr"><b data-kp-v="stage:3.1">60&nbsp;тыс&nbsp;₽</b><span>50–70&nbsp;тыс&nbsp;₽</span></div></div>
+        <div><div class="s-nm">Обследование обмена</div><div class="s-when">Февраль · 2&nbsp;недели</div></div>
+        <div><div class="s-cap">Что сдаю</div><div class="pills"><span class="pill">Схема обмена</span><span class="pill">Список доработок 1С</span></div></div>
+        <div class="how"><div><ul><li>Какие данные есть в&nbsp;1С и&nbsp;в каком они состоянии</li><li>Что нужно доработать на&nbsp;стороне 1С&nbsp;— вместе с&nbsp;Вашим программистом</li></ul></div></div>
+        <div class="s-end"><span>Идёт первым, до&nbsp;разработки</span><button type="button" class="btn small" data-tg-btn data-open="Как работаю" data-close="Свернуть"><span data-l>Как работаю</span><span class="ic">+</span></button></div>
+      </div>
+      <div class="stage" data-tg data-m="up" style="--c:var(--accent-d)">
+        <div class="s-top"><span class="code">3.2</span><div class="s-pr"><b data-kp-v="stage:3.2">140&nbsp;тыс&nbsp;₽</b><span>120–160&nbsp;тыс&nbsp;₽</span></div></div>
+        <div><div class="s-nm">Каталог, цены, остатки</div><div class="s-when">Апрель · 3&nbsp;недели</div></div>
+        <div><div class="s-cap">Что сдаю</div><div class="pills"><span class="pill">Автообновление каталога</span><span class="pill">Журнал обмена</span></div></div>
+        <div class="how"><div><ul><li>Выгрузка каталога, цен и&nbsp;остатков каждые 15&nbsp;минут</li><li>Журнал: что и&nbsp;когда обновилось, где ошибки</li></ul></div></div>
+        <div class="s-end"><span>50% в&nbsp;начале этапа, 50% после сдачи</span><button type="button" class="btn small" data-tg-btn data-open="Как работаю" data-close="Свернуть"><span data-l>Как работаю</span><span class="ic">+</span></button></div>
+      </div>
+      <div class="stage" data-tg data-m="up" style="--c:var(--accent-d)">
+        <div class="s-top"><span class="code">3.3</span><div class="s-pr"><b data-kp-v="stage:3.3">60&nbsp;тыс&nbsp;₽</b><span>50–70&nbsp;тыс&nbsp;₽</span></div></div>
+        <div><div class="s-nm">Заказы и&nbsp;статусы</div><div class="s-when">Май · 2&nbsp;недели</div></div>
+        <div><div class="s-cap">Что сдаю</div><div class="pills"><span class="pill">Заказы в&nbsp;1С</span><span class="pill">Статусы в&nbsp;кабинете</span></div></div>
+        <div class="how"><div><ul><li>Заказ из&nbsp;кабинета сразу попадает в&nbsp;1С</li><li>Изменение статуса в&nbsp;1С видно дилеру</li></ul></div></div>
+        <div class="s-end"><span>Проверяем на&nbsp;реальных заказах</span><button type="button" class="btn small" data-tg-btn data-open="Как работаю" data-close="Свернуть"><span data-l>Как работаю</span><span class="ic">+</span></button></div>
+      </div>
+    </div>
+    <div class="fold-close"><button type="button" class="btn" data-fold-close>Свернуть раздел <span>↑</span></button></div>
+  </div></div>
+</section>
+
+<!-- ГРАФИК -->
+<section class="wrap sec" id="plan" data-fold data-nav="">
+  <div class="head">
+    <div class="label">График<span>Январь&nbsp;— июнь 2027</span></div>
+    <div class="title">
+      <h2><span class="ln"><span data-m="line">Шесть месяцев, сайт к&nbsp;сезону.</span></span></h2>
+      <p data-m="up">Прототип&nbsp;— в&nbsp;январе, сайт&nbsp;— к&nbsp;маю, кабинет дилера&nbsp;— к&nbsp;июню. Обмен с&nbsp;1С готов раньше кабинета.</p>
+      <div class="fold-actions"><button type="button" class="btn" data-fold-btn><span data-l>Подробнее</span><span class="ic">+</span></button></div>
+    </div>
+  </div>
+  <div class="fold-body"><div class="fold-inner">
+    <div style="margin-top:clamp(40px,5vw,72px)" data-kb="gantt"><script type="application/json">
+      {"months":["Январь","Февраль","Март","Апрель","Май","Июнь"],
+       "lanes":[
+         {"name":"Сайт и каталог","color":"accent","bars":[{"id":"s1","a":0.05,"b":0.75,"t":"1.1 Прототип"},{"id":"s2","a":1.0,"b":1.75,"t":"1.2 Дизайн"},{"id":"s3","a":2.0,"b":3.9,"t":"1.3 Разработка"},{"id":"s4","a":4.0,"b":4.5,"t":"1.4 Запуск"}]},
+         {"name":"Кабинет дилера","color":"ink","bars":[{"id":"d1","a":2.0,"b":2.5,"t":"2.1 Прототип"},{"id":"d2","a":3.0,"b":4.8,"t":"2.2 Разработка"},{"id":"d3","a":5.0,"b":5.5,"t":"2.3 Запуск"}]},
+         {"name":"Интеграция с 1С","color":"mint","fg":"#0f1412","bars":[{"id":"e1","a":1.0,"b":1.5,"t":"3.1 Обследование"},{"id":"e2","a":3.0,"b":3.75,"t":"3.2 Каталог"},{"id":"e3","a":4.2,"b":4.7,"t":"3.3 Заказы"}]}],
+       "marks":[
+         {"id":"hol","type":"hatch","a":0,"b":0.26,"label":"Праздники"},
+         {"id":"proto","type":"line","a":0.75,"label":"Прототип утверждён"},
+         {"id":"live","type":"line","a":4.5,"label":"Сайт запущен"},
+         {"id":"season","type":"band","a":4,"b":6,"label":"Сезон заказов окон"}],
+       "reasons":[
+         {"t":"Весь план","txt":"Январские праздники учтены: в начале января работ меньше.","hl":null,"show":["hol"]},
+         {"t":"Сначала прототип","txt":"Код пишем только после утверждённого прототипа — так правки обходятся дешевле.","hl":["s1","d1"],"show":["proto"]},
+         {"t":"1С до кабинета","txt":"Обмен с 1С готовится заранее, поэтому кабинет сразу работает с реальными ценами и остатками.","hl":["e1","e2","e3","d2"]},
+         {"t":"Сайт к сезону","txt":"Сайт запускается в мае, до пика заказов окон.","hl":["s3","s4"],"show":["live","season"]}]}
+    </script></div>
+    <div class="fold-close"><button type="button" class="btn" data-fold-close>Свернуть раздел <span>↑</span></button></div>
+  </div></div>
+</section>
+
+<!-- СВЯЗЬ -->
+<section class="band" id="com" data-fold data-nav="com">
+  <div class="wrap">
+    <div class="head">
+      <div class="label">Связь и&nbsp;порядок работы<span>Работаю удалённо</span></div>
+      <div class="title">
+        <h2><span class="ln"><span data-m="line">Каждые две недели&nbsp;— демо.</span></span></h2>
+        <p data-m="up">Вы видите работающий результат, а&nbsp;не отчёт о&nbsp;проценте готовности. Замечания вносим сразу.</p>
+        <div class="pills"><span class="pill key">Демо раз в&nbsp;две недели</span><span class="pill">Тестовая версия сайта</span><span class="pill">Трекер задач</span><span class="pill">Чат и&nbsp;Телемост</span><span class="pill">Отчёт по&nbsp;пятницам</span></div>
+        <div class="fold-actions"><button type="button" class="btn ghost" data-fold-btn><span data-l>Подробнее</span><span class="ic">+</span></button></div>
+      </div>
+    </div>
+    <div class="fold-body" data-open><div class="fold-inner">
+      <div class="grid" data-mg="80" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))">
+        <div class="card tall key" data-m="up"><span class="n">Главное</span><div><h3>Демо</h3><p style="margin-top:10px">Каждые две недели показываю, что сделано, на&nbsp;тестовой версии. Можно потрогать самим.</p></div></div>
+        <div class="card tall" data-m="up"><span class="n">Тестовая версия</span><div><h3>Сначала на&nbsp;тестовом адресе</h3><p style="margin-top:10px">Всё новое сначала появляется там, на&nbsp;рабочий сайт&nbsp;— после Вашего «да».</p></div></div>
+        <div class="card tall" data-m="up"><span class="n">Задачи</span><div><h3>Трекер</h3><p style="margin-top:10px">Задачи и&nbsp;сроки видны в&nbsp;трекере: Яндекс Трекер, Kaiten или Ваш.</p></div></div>
+        <div class="card tall" data-m="up"><span class="n">Связь</span><div><h3>Чат, встречи, почта</h3><p style="margin-top:10px">Чат в&nbsp;MAX или VK Мессенджере, видеовстречи в&nbsp;Телемосте, документы&nbsp;— почтой.</p></div></div>
+      </div>
+      <div class="panel white" data-m="up" style="margin-top:12px">
+        <div style="display:flex;flex-wrap:wrap;gap:12px 48px;justify-content:space-between;align-items:flex-end">
+          <div><div class="lbl-acc">Ритм работы</div><h3 class="h3" style="margin-top:10px;font-size:clamp(28px,3vw,48px)">Две недели&nbsp;— один отрезок.</h3></div>
+          <p style="flex:0 1 420px;font-size:15px;line-height:1.5">Расписание фиксируем в&nbsp;первую неделю.</p>
+        </div>
+        <ol class="rhythm" data-mg="70" style="margin-top:4px">
+          <li data-m="up"><span class="n">Понедельник</span><span class="t">План отрезка</span><span class="d">Что делаем в&nbsp;эти две недели и&nbsp;что нужно от&nbsp;Вас.</span></li>
+          <li data-m="up"><span class="n">Каждый день</span><span class="t">На&nbsp;связи</span><span class="d">Отвечаю в&nbsp;течение рабочего дня.</span></li>
+          <li data-m="up"><span class="n">Пятница</span><span class="t">Короткий отчёт</span><span class="d">Что сделано, что мешает, какие нужны решения.</span></li>
+          <li data-m="up"><span class="n">Конец отрезка</span><span class="t">Демо</span><span class="d">Показываю на&nbsp;тестовой версии, собираем замечания.</span></li>
+          <li class="acc" data-m="up"><span class="n">Конец этапа</span><span class="t">Сдача по&nbsp;спецификации</span><span class="d">Принимаете результат, подписываем акт.</span></li>
+        </ol>
+      </div>
+      <div class="fold-close"><button type="button" class="btn" data-fold-close>Свернуть раздел <span>↑</span></button></div>
+    </div></div>
+  </div>
+</section>
+
+<!-- СТОИМОСТЬ -->
+<section class="wrap sec" id="price" data-fold data-nav="price">
+  <div class="head">
+    <div class="label">Стоимость и&nbsp;оплата<span>Отметьте модули</span></div>
+    <div class="title">
+      <h2><span class="ln"><span data-m="line">Оплата по&nbsp;этапам. Остановиться можно после любого.</span></span></h2>
+      <p data-m="up">Каждый этап&nbsp;— отдельная спецификация: что делаю, что Вы получаете, срок и&nbsp;сумма. Половина&nbsp;— в&nbsp;начале этапа, половина&nbsp;— после сдачи.</p>
+      <div class="fold-actions"><button type="button" class="btn" data-fold-btn><span data-l>Подробнее</span><span class="ic">+</span></button></div>
+    </div>
+  </div>
+  <div class="fold-body" data-open><div class="fold-inner">
+    <div class="calc">
+      <div>
+        <div class="dirs" data-kp="dirs"></div>
+        <div class="total">
+          <div class="lbl"><span data-kp="total-label">Итого</span><span class="disc" data-kp="disc" hidden>Скидка за&nbsp;пакет</span></div>
+          <div class="val" data-kp="total">—</div>
+          <div class="hint" data-kp="total-hint"></div>
+        </div>
+        <p class="reco"><b>Сайт&nbsp;— обязательная основа,</b> кабинет и&nbsp;интеграцию можно добавить позже. Вместе дешевле: обмен с&nbsp;1С делается один раз для&nbsp;сайта и&nbsp;кабинета.</p>
+      </div>
+      <div class="chart">
+        <h3>Платежи по&nbsp;месяцам, тыс&nbsp;₽</h3>
+        <div data-kp="months"></div>
+        <p class="note">Из&nbsp;чего складывается каждый платёж&nbsp;— в&nbsp;спецификациях ниже.</p>
+      </div>
+    </div>
+    <div class="specs">
+      <div class="specs-head"><div><div class="lbl-acc">Спецификации и&nbsp;платежи</div><h3 class="h3">За&nbsp;что каждый платёж.</h3></div><p>К&nbsp;договору прилагается спецификация на&nbsp;каждый этап. Следующую подписываем, когда принята предыдущая. Нажмите на&nbsp;строку, чтобы раскрыть её.</p></div>
+      <div data-kp="specs"></div>
+      <div class="spec-foot" data-kp="spec-foot"></div>
+    </div>
+    <div class="grid two near" data-mg="90">
+      <div class="lit-ink" data-m="up"><span class="small">После запуска · по&nbsp;желанию</span><div><div class="mid">Поддержка</div><p style="margin-top:14px">8&nbsp;часов в&nbsp;месяц: исправления, обновления, резервные копии. Реакция в&nbsp;течение рабочего дня.</p></div><div class="price" style="color:#fff">25&nbsp;тыс&nbsp;₽ в&nbsp;месяц</div></div>
+      <div class="lit" data-m="up"><span class="small">После запуска · по&nbsp;желанию</span><div><div class="mid">Развитие</div><p style="margin-top:14px">24&nbsp;часа в&nbsp;месяц: доработки по&nbsp;плану, отчёт по&nbsp;аналитике, приоритетная реакция.</p></div><div class="price" style="color:#fff">70&nbsp;тыс&nbsp;₽ в&nbsp;месяц</div></div>
+    </div>
+    <div class="terms" data-mg="80">
+      <div data-m="up"><b>50%</b><span>в&nbsp;начале этапа, при&nbsp;подписании спецификации</span></div>
+      <div data-m="up"><b>50%</b><span>после демо и&nbsp;подписания акта</span></div>
+      <div data-m="up"><b class="w">1&nbsp;месяц</b><span>гарантии после запуска каждого модуля</span></div>
+      <div class="acc" data-m="up"><b class="w">Остановка</b><span>после любого этапа, без&nbsp;обязательств по&nbsp;следующим</span></div>
+    </div>
+    <div class="dark-box" data-m="up">
+      <div class="l"><div class="small">Договор и&nbsp;права</div><div class="t">[НУЖНО: форма работы&nbsp;— самозанятый, ИП или ООО]</div><p>Исходный код и&nbsp;права на&nbsp;сайт передаются Вам после оплаты этапа.</p></div>
+      <ul class="dash-list"><li>Договор на&nbsp;разработку, к&nbsp;нему&nbsp;— спецификация на&nbsp;каждый этап</li><li>Каждый этап закрываем актом</li><li>Доступы к&nbsp;хостингу и&nbsp;домену&nbsp;— на&nbsp;Вашей компании</li><li>Лицензии и&nbsp;хостинг оплачиваете напрямую поставщикам</li></ul>
+    </div>
+    <div class="fold-close"><button type="button" class="btn" data-fold-close>Свернуть раздел <span>↑</span></button></div>
+  </div></div>
+</section>
+
+<!-- ЧТО НУЖНО ОТ КОМПАНИИ -->
+<section class="wrap sec" id="needs" data-fold data-nav="">
+  <div class="head">
+    <div class="label">Что нужно от&nbsp;компании<span>И&nbsp;что не&nbsp;входит</span></div>
+    <div class="title">
+      <h2><span class="ln"><span data-m="line">Что потребуется с&nbsp;Вашей стороны.</span></span></h2>
+      <p data-m="up">Главное&nbsp;— ответственный за&nbsp;содержание сайта и&nbsp;доступ к&nbsp;1С с&nbsp;первой недели. Кроме того: материалы, дилеры для&nbsp;теста и&nbsp;час раз в&nbsp;две недели на&nbsp;демо.</p>
+      <div class="fold-actions"><button type="button" class="btn" data-fold-btn><span data-l>Подробнее</span><span class="ic">+</span></button></div>
+    </div>
+  </div>
+  <div class="fold-body"><div class="fold-inner">
+    <div class="grid tight" data-mg="50" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))">
+      <div class="lit tile wide" data-m="up" style="flex-direction:row;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 40px;border-radius:22px">
+        <div style="flex:1 1 420px"><span class="small">Условие старта</span><div class="mid" style="margin-top:12px;font-size:clamp(26px,3vw,48px)">Ответственный за&nbsp;сайт и&nbsp;доступ к&nbsp;тестовой базе 1С.</div></div>
+        <p style="flex:0 1 320px;font-size:16px">Без&nbsp;них сроки сдвигаются на&nbsp;время ожидания.</p>
+      </div>
+      <div class="tile" data-m="up"><span class="n">01</span><span class="t">Доступ к&nbsp;домену, хостингу и&nbsp;Метрике</span></div>
+      <div class="tile" data-m="up"><span class="n">02</span><span class="t">Тексты, фото объектов, сертификаты</span></div>
+      <div class="tile" data-m="up"><span class="n">03</span><span class="t">Контакт Вашего программиста 1С</span></div>
+      <div class="tile" data-m="up"><span class="n">04</span><span class="t">Два-три дилера для&nbsp;теста кабинета</span></div>
+      <div class="tile" data-m="up"><span class="n">05</span><span class="t">Час раз в&nbsp;две недели на&nbsp;демо</span></div>
+      <div class="tile" data-m="up"><span class="n">06</span><span class="t">Доступ к&nbsp;CRM для&nbsp;приёма заявок</span></div>
+    </div>
+    <div class="dark-box" data-m="up">
+      <div class="l"><div class="small">Что не&nbsp;входит в&nbsp;предложение</div><div class="t">Границы работы.</div></div>
+      <ul class="dash-list"><li>Новые тексты для&nbsp;всех страниц&nbsp;— переносим Ваши</li><li>Фото- и&nbsp;видеосъёмка</li><li>Доработки внутри 1С&nbsp;— делает Ваш программист по&nbsp;моей схеме</li><li>Реклама и&nbsp;продвижение</li><li>Лицензии, хостинг, платные сервисы</li></ul>
+    </div>
+    <div class="fold-close"><button type="button" class="btn" data-fold-close>Свернуть раздел <span>↑</span></button></div>
+  </div></div>
+</section>
+
+<!-- РИСКИ -->
+<section class="wrap sec" id="risks" data-fold data-nav="">
+  <div class="head">
+    <div class="label">Риски<span>Пять рисков</span></div>
+    <div class="title">
+      <h2><span class="ln"><span data-m="line">Риски и&nbsp;как их снижаем.</span></span></h2>
+      <p data-m="up">Затянутые согласования, данные в&nbsp;1С, материалы, переход дилеров и&nbsp;первые недели после запуска.</p>
+      <div class="fold-actions"><button type="button" class="btn" data-fold-btn><span data-l>Подробнее</span><span class="ic">+</span></button></div>
+    </div>
+  </div>
+  <div class="fold-body"><div class="fold-inner">
+    <div class="acc-list">
+      <div class="acc-item open" data-tg><button type="button" data-tg-btn><span class="an">01</span><span class="at">Затягивается утверждение прототипа</span><span class="ap">+</span></button><div class="ab"><div><p>На&nbsp;утверждение&nbsp;— пять рабочих дней. Правки собираем в&nbsp;одном документе, а&nbsp;не в&nbsp;переписке.</p></div></div></div>
+      <div class="acc-item" data-tg><button type="button" data-tg-btn><span class="an">02</span><span class="at">В&nbsp;1С нет нужных данных или они не&nbsp;в порядке</span><span class="ap">+</span></button><div class="ab"><div><p>Обследование обмена идёт первым. Если данные нужно привести в&nbsp;порядок, оценю это отдельно до&nbsp;разработки.</p></div></div></div>
+      <div class="acc-item" data-tg><button type="button" data-tg-btn><span class="an">03</span><span class="at">Задерживаются тексты и&nbsp;фото</span><span class="ap">+</span></button><div class="ab"><div><p>Список нужного&nbsp;— в&nbsp;первую неделю. Если чего-то нет к&nbsp;запуску, запускаемся с&nbsp;тем, что есть, и&nbsp;дополняем.</p></div></div></div>
+      <div class="acc-item" data-tg><button type="button" data-tg-btn><span class="an">04</span><span class="at">Дилеры не&nbsp;перейдут в&nbsp;кабинет</span><span class="ap">+</span></button><div class="ab"><div><p>Запускаем сначала с&nbsp;тремя дилерами и&nbsp;правим по&nbsp;их замечаниям до&nbsp;общего запуска.</p></div></div></div>
+      <div class="acc-item" data-tg><button type="button" data-tg-btn><span class="an">05</span><span class="at">Ошибки после запуска</span><span class="ap">+</span></button><div class="ab"><div><p>Месяц гарантии: исправляю бесплатно. Дальше&nbsp;— поддержка по&nbsp;договору, если она нужна.</p></div></div></div>
+    </div>
+    <div class="fold-close"><button type="button" class="btn" data-fold-close>Свернуть раздел <span>↑</span></button></div>
+  </div></div>
+</section>
+
+<!-- ФИНАЛ -->
+<section class="final" id="next" data-nav="">
+  <div class="box">
+    <div class="outs">
+      <span>К&nbsp;концу июня</span>
+      <ol data-mg="100"><li data-m="up">Сайт с&nbsp;каталогом и&nbsp;расчётом окна работает.</li><li data-m="up">Дилеры заказывают в&nbsp;кабинете, без&nbsp;звонков и&nbsp;Excel.</li><li class="dim" data-m="up">Цены и&nbsp;остатки приходят из&nbsp;1С сами.</li></ol>
+    </div>
+    <div class="act">
+      <div><div class="small">Дальше решаем вместе</div><div class="pills"><span class="pill">Поддержка и&nbsp;развитие</span><span class="pill">Кабинет покупателя</span><span class="pill">Оплата на&nbsp;сайте</span></div></div>
+      <div class="go"><a href="#com">Как со&nbsp;мной связаться →</a><a class="btn lg" href="#com">[НУЖНО: контакт] Начать в&nbsp;январе <span>→</span></a></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot" id="sources">
+  <div class="cols">
+    <div class="fl"><b>Дмитрий Орлов × Тёплый контур</b><span>Подготовил Дмитрий Орлов · декабрь 2026</span><span>[НУЖНО: форма работы]</span><a href="#top" style="margin-top:8px">↑ Наверх</a><span style="margin-top:16px">Сделано в&nbsp;kp-studio · by Mindhalla</span></div>
+    <div class="fr"><b>Источники</b><span>[НУЖНО: данные Метрики и&nbsp;учёта клиента, на&nbsp;которые опираются цифры]</span></div>
+  </div>
+</footer>
+
+<script type="application/json" id="kp-data">
+{
+  "currency": "₽", "unit": "тыс ₽", "scale": 1000,
+  "months": ["Янв", "Фев", "Мар", "Апр", "Май", "Июн"],
+  "monthsFull": ["Январь", "Февраль", "Март", "Апрель", "Май", "Июнь"],
+  "package": { "total": 1200, "label": "Итого, пакет из трёх модулей" },
+  "directions": [
+    { "id": "site", "name": "Сайт и каталог", "color": "#3b7a67", "range": [560, 720] },
+    { "id": "dealer", "name": "Кабинет дилера", "color": "#0f1412", "range": [370, 480] },
+    { "id": "erp", "name": "Интеграция с 1С", "color": "#86c4ad", "range": [220, 300] }
+  ],
+  "stages": [
+    { "code": "1.1", "dir": "site", "title": "Аналитика и прототип", "when": "Январь · 3 недели",
+      "pays": [{ "m": 0, "k": "аванс 50%", "v": 60 }, { "m": 1, "k": "расчёт 50%", "v": 60 }],
+      "does": ["Метрика и записи сессий", "Интервью с менеджерами и дилерами", "Прототип всех страниц"], "gets": ["Кликабельный прототип", "Состав первой версии"],
+      "note": "Этап сдан, когда Вы утвердили прототип." },
+    { "code": "1.2", "dir": "site", "title": "Дизайн", "when": "Февраль · 3 недели",
+      "pays": [{ "m": 1, "k": "аванс 50%", "v": 80 }, { "m": 2, "k": "расчёт 50%", "v": 80 }],
+      "does": ["Главные страницы", "Версии для телефона", "Две итерации правок"], "gets": ["Макеты", "Набор элементов"] },
+    { "code": "3.1", "dir": "erp", "title": "Обследование обмена с 1С", "when": "Февраль · 2 недели",
+      "pays": [{ "m": 1, "k": "аванс 50%", "v": 30 }, { "m": 1, "k": "расчёт 50%", "v": 30 }],
+      "does": ["Данные в 1С и их состояние", "Доработки на стороне 1С"], "gets": ["Схема обмена", "Список доработок 1С"] },
+    { "code": "1.3", "dir": "site", "title": "Разработка и наполнение", "when": "Март — апрель · 6 недель",
+      "pays": [{ "m": 2, "k": "аванс 50%", "v": 140 }, { "m": 3, "k": "расчёт 50%", "v": 140 }],
+      "does": ["Три отрезка по две недели с демо", "Формы, CRM, Метрика", "Перенос материалов"], "gets": ["Тестовая версия сайта", "Расчёт окна", "Каталог"] },
+    { "code": "2.1", "dir": "dealer", "title": "Прототип кабинета дилера", "when": "Март · 2 недели",
+      "pays": [{ "m": 2, "k": "аванс 50%", "v": 40 }, { "m": 2, "k": "расчёт 50%", "v": 40 }],
+      "does": ["Интервью с дилерами", "Права доступа и цены"], "gets": ["Сценарии дилера", "Прототип кабинета"] },
+    { "code": "3.2", "dir": "erp", "title": "Каталог, цены и остатки", "when": "Апрель · 3 недели",
+      "pays": [{ "m": 3, "k": "аванс 50%", "v": 70 }, { "m": 4, "k": "расчёт 50%", "v": 70 }],
+      "does": ["Выгрузка каждые 15 минут", "Журнал обмена"], "gets": ["Автообновление каталога", "Журнал обмена"] },
+    { "code": "2.2", "dir": "dealer", "title": "Разработка кабинета", "when": "Апрель — май · 5 недель",
+      "pays": [{ "m": 3, "k": "аванс 50%", "v": 140 }, { "m": 4, "k": "расчёт 50%", "v": 140 }],
+      "does": ["Корзина с ценами дилера", "Счёт и статусы"], "gets": ["Заказ, счёт, статус", "История заказов"] },
+    { "code": "1.4", "dir": "site", "title": "Запуск и обучение", "when": "Май · 2 недели",
+      "pays": [{ "m": 4, "k": "аванс 50%", "v": 40 }, { "m": 4, "k": "расчёт 50%", "v": 40 }],
+      "does": ["Перенос и переадресация", "Проверка заявок и целей", "Обучение"], "gets": ["Сайт на рабочем адресе", "Инструкция"],
+      "note": "Месяц гарантии после запуска." },
+    { "code": "3.3", "dir": "erp", "title": "Заказы и статусы", "when": "Май · 2 недели",
+      "pays": [{ "m": 4, "k": "аванс 50%", "v": 30 }, { "m": 5, "k": "расчёт 50%", "v": 30 }],
+      "does": ["Заказ из кабинета в 1С", "Статус из 1С в кабинет"], "gets": ["Заказы в 1С", "Статусы в кабинете"] },
+    { "code": "2.3", "dir": "dealer", "title": "Запуск кабинета", "when": "Июнь · 2 недели",
+      "pays": [{ "m": 5, "k": "аванс 50%", "v": 30 }, { "m": 5, "k": "расчёт 50%", "v": 30 }],
+      "does": ["Неделя с тремя дилерами", "Подключение остальных"], "gets": ["Кабинет для всех дилеров", "Инструкция для дилера"],
+      "note": "Месяц гарантии после запуска." }
+  ]
+}
+</script>
+<script src="assets/kp-charts.js"></script>
+<script src="assets/kp.js"></script>
+<script src="assets/kp-blocks.js"></script>
+</body>
+</html>

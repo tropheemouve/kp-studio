@@ -1,0 +1,634 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- kp-studio · пресет «Маркетинг и рост» · by Mindhalla
+     Для предложений по маркетингу, исследованиям рынка, запуску направлений, рекламе и аналитике.
+     Демо-данные: компания «Тёплый контур» и консультант Ирина Белова вымышлены, цифры в графиках — пример.
+     Агент заменяет весь текст и данные блоков (JSON внутри data-kb) и удаляет meta kp-demo. -->
+<meta name="kp-demo" content="1">
+<meta name="kp-preset" content="marketing">
+<title>Тёплый контур&nbsp;— предложение</title>
+<meta name="description" content="Предложение по маркетингу для «Тёплого контура»: частные дома, новый регион, сайт и каталог. Январь — июнь 2027.">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="«Тёплый контур» — предложение по маркетингу">
+<meta property="og:description" content="Три направления на полгода, оплата по этапам.">
+<meta property="og:image" content="img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%233b7a67'/%3E%3Ctext x='32' y='44' font-family='Arial' font-size='34' font-weight='700' fill='%23fff' text-anchor='middle'%3EК%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@100..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/kp.css">
+</head>
+<body>
+<a class="skip" href="#main">Перейти к&nbsp;содержанию</a>
+
+<header class="top">
+  <div class="bar">
+    <a class="brand" href="#top">Ирина Белова <span>× Тёплый контур</span></a>
+    <nav class="nav" aria-label="Разделы">
+      <a class="opt3" href="#brief">Коротко</a>
+      <a class="opt3" href="#cycle">Принцип</a>
+      <a class="opt" href="#dir-1">Частные дома</a>
+      <a class="opt" href="#dir-2">Казань</a>
+      <a class="opt" href="#dir-3">Сайт</a>
+      <a class="opt2" href="#plan">График</a>
+      <a class="opt2" href="#com">Связь</a>
+      <a href="#price">Стоимость</a>
+    </nav>
+  </div>
+  <div class="progress"><i></i></div>
+</header>
+
+<main id="main">
+
+<!-- ПЕРВЫЙ ЭКРАН. data-mode="cells" — рынок из клеток, линза находит целевых заказчиков;
+     "rails" — фасад и конструкция за ним (для производителей, стройки). -->
+<section class="hero vis" id="top">
+  <div class="hero-vis" data-kb="wall" data-mode="cells" data-tag="Внутри: целевые заказчики"></div>
+  <div class="hero-in">
+    <div class="hero-meta" data-hero="fade"><span>Коммерческое предложение</span><span>Январь&nbsp;— июнь 2027</span></div>
+    <div>
+      <h1><span class="ln"><span data-hero="line">Новые направления.</span></span><span class="ln acc"><span data-hero="line">Сначала&nbsp;— расчёт.</span></span></h1>
+      <div class="hero-low">
+        <!-- цена на первом экране: сумма из #kp-data (data-kp-v), рядом — за что она и как платить -->
+        <div class="hero-copy">
+          <p data-hero="fade">Предложение по&nbsp;маркетингу для&nbsp;«Тёплого контура»: три направления на&nbsp;полгода. Остановить работу можно после любого этапа.</p>
+          <p class="hero-price" data-hero="fade"><b><data data-kp-v="package" data-fmt="short">1,25&nbsp;млн&nbsp;₽</data></b> пакетом, оплата по&nbsp;этапам</p>
+        </div>
+        <div class="hero-aside" data-hero="fade"><span class="lens-hint">Наведите на&nbsp;клетки&nbsp;— внутри заказчики</span><span>Для&nbsp;Сергея Петровича · подготовила Ирина, декабрь 2026</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- КОРОТКО: три направления. Под «линзой» каждой карточки — главная цифра направления -->
+<section class="wrap sec" id="brief" data-nav="brief">
+  <div class="head">
+    <div class="label">Коротко<span class="on-hover">Наведите на&nbsp;карточку&nbsp;— под&nbsp;ней данные</span><span class="on-touch">Нажмите на&nbsp;карточку&nbsp;— под&nbsp;ней данные</span></div>
+    <div class="title"><h2><span class="ln"><span data-m="line">Три направления, каждое&nbsp;— отдельный проект.</span></span></h2></div>
+  </div>
+
+  <div class="dirs-grid" data-mg="110">
+    <div data-m="up" style="display:flex"><div class="dcard" data-xr="170" style="flex:1">
+      <div class="face lit">
+        <div class="top-row"><span class="numeral">01</span><span class="tag">Полный цикл</span></div>
+        <div class="nm">Частные дома</div>
+        <p class="ds">Канал продаж владельцам домов с&nbsp;известной стоимостью заявки и&nbsp;договора. Или обоснованный отказ.</p>
+        <div><div data-kb="mstrip" data-labels="Янв Фев Мар Апр Май Июн" data-on="0-5"></div>
+          <div class="foot-row"><span class="pr" data-kp-v="dir:homes">560&nbsp;тыс&nbsp;₽</span><a href="#dir-1">Подробнее →</a></div></div>
+      </div>
+      <div class="xr-layer" aria-hidden="true"><div class="xr-cap"><span>Данные · частные дома</span><span>Демо-данные</span></div><div><div class="xr-num">+12%</div><div class="xr-txt">Пример: спрос на&nbsp;тёплые окна для&nbsp;частных домов за&nbsp;год.</div></div><div class="xr-note">Замените цифрой из&nbsp;источника.</div></div>
+      <div class="xr-ring"></div>
+    </div></div>
+    <div data-m="up" style="display:flex"><div class="dcard" data-xr="170" style="flex:1">
+      <div class="face lit-ink">
+        <div class="top-row"><span class="numeral">02</span><span class="tag">Исследование</span></div>
+        <div class="nm">Казань</div>
+        <p class="ds">Решение о&nbsp;выходе в&nbsp;регион с&nbsp;расчётом и&nbsp;планом, до&nbsp;расходов на&nbsp;людей и&nbsp;склад.</p>
+        <div><div data-kb="mstrip" data-labels="Янв Фев Мар Апр Май Июн" data-on="0-1"></div>
+          <div class="foot-row"><span class="pr" data-kp-v="dir:region">260&nbsp;тыс&nbsp;₽</span><a href="#dir-2">Подробнее →</a></div></div>
+      </div>
+      <div class="xr-layer" aria-hidden="true"><div class="xr-cap"><span>Данные · регион</span><span>Демо-данные</span></div><div><div class="xr-num">+8%</div><div class="xr-txt">Пример: ввод жилья в&nbsp;регионе против −3% по&nbsp;стране.</div></div><div class="xr-note">Рост стройки ещё не&nbsp;означает спроса на&nbsp;продукт.</div></div>
+      <div class="xr-ring"></div>
+    </div></div>
+    <div data-m="up" style="display:flex"><div class="dcard" data-xr="170" style="flex:1">
+      <div class="face lit-mint">
+        <div class="top-row"><span class="numeral">03</span><span class="tag">Инструмент продаж</span></div>
+        <div class="nm">Сайт и&nbsp;каталог</div>
+        <p class="ds">Сайт, на&nbsp;котором заказчики проверяют компанию и&nbsp;подбирают решение. С&nbsp;настроенной аналитикой.</p>
+        <div><div data-kb="mstrip" data-labels="Янв Фев Мар Апр Май Июн" data-on="0-4"></div>
+          <div class="foot-row"><span class="pr" data-kp-v="dir:site">540&nbsp;тыс&nbsp;₽</span><a href="#dir-3">Подробнее →</a></div></div>
+      </div>
+      <div class="xr-layer" aria-hidden="true"><div class="xr-cap"><span>Данные · закупки</span><span>Gartner</span></div><div><div class="xr-num">27%</div><div class="xr-txt">времени закупки заказчик изучает информацию сам.</div></div><div class="xr-note">В&nbsp;это время он смотрит сайт.</div></div>
+      <div class="xr-ring"></div>
+    </div></div>
+  </div>
+
+  <div class="stats" data-mg="120">
+    <div class="stat" data-m="up"><div class="v"><b data-m="count" data-to="6">6</b><span>месяцев</span></div><p>Январь&nbsp;— июнь 2027</p></div>
+    <div class="stat" data-m="up"><div class="v"><b class="acc" data-m="count" data-to="1.25" data-dec="2" data-kp-v="package" data-fmt="mln">1,25</b><span>млн&nbsp;₽</span></div><p>За&nbsp;три направления пакетом. По&nbsp;отдельности&nbsp;— <data data-kp-v="all" data-fmt="short">1,36&nbsp;млн&nbsp;₽</data>. Рекламный бюджет&nbsp;— отдельно.</p></div>
+    <div class="stat" data-m="up"><div class="v"><b data-m="count" data-to="7">7</b><span>этапов</span></div><p>Каждый&nbsp;— отдельная спецификация. После любого можно остановиться.</p></div>
+  </div>
+
+  <div class="split">
+    <div class="l">Из&nbsp;чего исходим</div>
+    <div class="r">
+      <p class="statement" data-m="up">Рост компании дают новые направления. <span class="dim">Человека, который ведёт продукт от&nbsp;исследования до&nbsp;продаж, в&nbsp;команде пока нет.</span></p>
+      <div class="small-cap" style="margin-top:36px">Чем я займусь</div>
+      <div class="grid s tight" style="margin-top:14px" data-mg="90">
+        <div class="tile" data-m="up"><span class="n">01</span><span class="t">Исследую рынки со&nbsp;стороны маркетинга и&nbsp;продукта</span></div>
+        <div class="tile" data-m="up"><span class="n">02</span><span class="t">Организую запуск</span></div>
+        <div class="tile" data-m="up"><span class="n">03</span><span class="t">Слежу за&nbsp;аналитикой, чтобы выводы по&nbsp;рекламе были верными</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="fold-all">
+    <div><div class="t">Ниже&nbsp;— подробности по&nbsp;разделам.</div><div class="d">Связь и&nbsp;стоимость открыты сразу. Остальные разделы свёрнуты&nbsp;— откройте те, что нужны.</div></div>
+    <button type="button" class="btn" data-fold-all><span data-l>Развернуть все разделы</span><span class="ic">+</span></button>
+  </div>
+</section>
+
+<!-- ПРИНЦИП -->
+<section class="band" id="cycle" data-fold data-nav="">
+  <div class="wrap">
+    <div class="head">
+      <div class="label">Принцип<span>Одинаковый порядок для&nbsp;каждого направления</span></div>
+      <div class="title">
+        <h2><span class="ln"><span data-m="line">Исследуем, запускаем, считаем, решаем.</span></span></h2>
+        <p>Пять шагов. Деньги на&nbsp;рекламу тратятся только после исследования и&nbsp;настройки учёта.</p>
+        <div class="fold-actions"><button type="button" class="btn ghost" data-fold-btn><span data-l>Подробнее</span><span class="ic">+</span></button></div>
+      </div>
+    </div>
+    <div class="fold-body"><div class="fold-inner">
+      <div class="grid s" data-mg="90">
+        <div class="card" data-m="up" style="min-height:300px"><span class="numeral m">01</span><div class="push"><h3>Исследование</h3><p style="margin-top:10px">Рынок, заказчики, конкуренты и&nbsp;экономика до&nbsp;первых расходов на&nbsp;рекламу.</p></div><div class="pills"><span class="pill line">Результат: отчёт и&nbsp;решение</span><span class="pill key">Не&nbsp;окупается&nbsp;— останавливаемся</span></div></div>
+        <div class="card" data-m="up" style="min-height:300px"><span class="numeral m">02</span><div class="push"><h3>Предложение</h3><p style="margin-top:10px">Состав продукта, цена и&nbsp;подача под&nbsp;конкретного заказчика.</p></div><div class="pills"><span class="pill line">Результат: продукт, цена, страница</span></div></div>
+        <div class="card" data-m="up" style="min-height:300px"><span class="numeral m">03</span><div class="push"><h3>Запуск</h3><p style="margin-top:10px">Аналитика готова до&nbsp;первой рекламной кампании.</p></div><div class="pills"><span class="pill line">Результат: кампании и&nbsp;отчётность</span></div></div>
+        <div class="card" data-m="up" style="min-height:300px"><span class="numeral m">04</span><div class="push"><h3>Учёт</h3><p style="margin-top:10px">Считаем стоимость целевой заявки и&nbsp;договора.</p></div><div class="pills"><span class="pill line">Результат: еженедельный отчёт</span><span class="pill key">Решаем по&nbsp;фактическим цифрам</span></div></div>
+        <div class="card" data-m="up" style="min-height:300px"><span class="numeral m">05</span><div class="push"><h3>Решение</h3><p style="margin-top:10px">Расширять или остановиться. Оба исхода&nbsp;— результат.</p></div><div class="pills"><span class="pill line">Результат: решение и&nbsp;бюджет</span></div></div>
+      </div>
+      <div class="card key" data-m="up" style="margin-top:12px;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 48px;padding:clamp(20px,2.4vw,32px)">
+        <p style="flex:1 1 420px;max-width:52ch;font-size:clamp(18px,1.6vw,24px);line-height:1.35;color:var(--on-dark)">Три направления одновременно&nbsp;— это три доли внимания. Поэтому этапы разнесены по&nbsp;времени, а&nbsp;после исследования стоит точка решения: если направление не&nbsp;окупается, останавливаемся до&nbsp;рекламы.</p>
+        <a class="btn ghost" href="#plan">Посмотреть график <span>→</span></a>
+      </div>
+      <div class="fold-close"><button type="button" class="btn" data-fold-close>Свернуть раздел <span>↑</span></button></div>
+    </div></div>
+  </div>
+</section>
+
+<!-- НАПРАВЛЕНИЕ 01: полный цикл -->
+<section class="wrap sec" id="dir-1" data-fold data-nav="">
+  <div class="head">
+    <div class="label">Направление 01<span>Полный цикл · январь&nbsp;— июнь · <data data-kp-v="dir:homes">560&nbsp;тыс&nbsp;₽</data></span></div>
+    <div class="title">
+      <h2><span class="ln"><span data-m="line">Частные дома</span></span></h2>
+      <p data-m="up">Выйти к&nbsp;владельцам частных домов и&nbsp;сначала выяснить, можно ли продавать им тёплые окна с&nbsp;прибылью и&nbsp;предсказуемой стоимостью привлечения.</p>
+      <div class="pills"><span class="pill">1.1 Исследование · январь&nbsp;— февраль</span><span class="pill">1.2 Предложение · март</span><span class="pill">1.3 Реклама · май&nbsp;— июнь</span></div>
+      <div class="fold-actions"><button type="button" class="btn" data-fold-btn><span data-l>Подробнее</span><span class="ic">+</span></button></div>
+    </div>
+  </div>
+  <div class="fold-body"><div class="fold-inner">
+    <div class="flex">
+      <div class="panel f3" data-m="up">
+        <div class="cap"><span>Ввод жилья за&nbsp;год · демо-данные</span><a href="#sources">[НУЖНО: источник] ↗</a></div>
+        <div class="big-t">Спрос сместился в&nbsp;частное строительство.</div>
+        <div data-kb="diverge"><script type="application/json">
+          {"max":30,"rows":[
+            {"label":"Всё жильё","v":-9,"text":"−9%","color":"ink"},
+            {"label":"Многоквартирные","v":-21,"text":"−21%","color":"ink"},
+            {"label":"Частные дома","v":12,"text":"+12%","color":"accent","bold":true}
+          ]}
+        </script></div>
+      </div>
+      <div class="lit f2" data-m="up" data-d="120" style="min-height:420px">
+        <span class="small">Ниша</span>
+        <div><div class="huge">Тёплый дом</div><div class="pills" style="margin-top:22px"><span class="pill">Каркасные дома</span><span class="pill">Дома под&nbsp;ключ</span><span class="pill">Реконструкция</span></div></div>
+        <p>Первая задача&nbsp;— найти, где этот спрос и&nbsp;во что обходится привлечь заказчика.</p>
+      </div>
+    </div>
+
+    <div class="sub-head"><div class="lbl-acc">Вопросы исследования</div><h3 class="h3">Пять вопросов, на&nbsp;которые ответит исследование.</h3></div>
+    <div class="after-head" data-kb="questions"><script type="application/json">
+      {"meta":"12–15 интервью","items":[
+        {"t":"Кто покупает","lead":"Кто выбирает окна: сам владелец, архитектор или строительная компания, и на каком этапе стройки принимается решение.","chips":["Владелец дома","Архитектор","Строительная компания"],"key":[0]},
+        {"t":"С чем сравнивают","lead":"Какие окна рассматривают вместе с нашими и почему выбирают другие.","chips":["Цена","Теплопотери","Сроки","Монтаж"]},
+        {"t":"Сколько платят","lead":"Какой бюджет на окна в доме площадью 120–200 м² и сколько из него готовы отдать за тепло.","chips":["Средний чек","Доля в смете"]},
+        {"t":"Кто монтирует","lead":"Кто ставит окна в частных домах и от кого зависит рекомендация.","chips":["Свои бригады","Партнёры","Застройщик"],"key":[1]},
+        {"t":"Где ищут","lead":"Где владельцы домов ищут поставщика: поиск, карты, Авито, сообщества, совет строителя.","chips":["Яндекс","Авито","Карты","Рекомендации"]}
+      ]}
+    </script></div>
+
+    <div class="sub-head"><div class="lbl-acc">Этапы</div><h3 class="h3">Три этапа. После каждого можно остановиться.</h3></div>
+    <div class="stages after-head" data-mg="110">
+      <div class="stage" data-tg data-m="up" style="--c:var(--accent)">
+        <div class="s-top"><span class="code">1.1</span><div class="s-pr"><b data-kp-v="stage:1.1">200&nbsp;тыс&nbsp;₽</b><span>180–230&nbsp;тыс&nbsp;₽</span></div></div>
+        <div><div class="s-nm">Исследование</div><div class="s-when">Январь&nbsp;— февраль · 5&nbsp;недель</div></div>
+        <div><div class="s-cap">Что сдаю</div><div class="pills"><span class="pill">Отчёт по&nbsp;исследованию</span><span class="pill">Портрет заказчика</span><span class="pill">Карта конкурентов с&nbsp;ценами</span><span class="pill">Решение: входить или нет</span></div></div>
+        <div class="how"><div><ul><li>12–15&nbsp;интервью: владельцы домов, архитекторы, строители, монтажники</li><li>Конкуренты: продукты, цены, каналы продаж</li><li>Экономика: средний чек, маржа, требования к&nbsp;монтажу</li></ul></div></div>
+        <div class="s-end"><span>Этап сдан, когда Вы приняли решение о&nbsp;следующем</span><button type="button" class="btn small" data-tg-btn data-open="Как работаю" data-close="Свернуть"><span data-l>Как работаю</span><span class="ic">+</span></button></div>
+      </div>
+      <div class="stage" data-tg data-m="up" style="--c:var(--accent)">
+        <div class="s-top"><span class="code">1.2</span><div class="s-pr"><b data-kp-v="stage:1.2">140&nbsp;тыс&nbsp;₽</b><span>120–160&nbsp;тыс&nbsp;₽</span></div></div>
+        <div><div class="s-nm">Предложение и&nbsp;материалы</div><div class="s-when">Март · 3&nbsp;недели</div></div>
+        <span class="pill acc" style="align-self:flex-start">Если по&nbsp;итогам исследования решили входить</span>
+        <div><div class="s-cap">Что сдаю</div><div class="pills"><span class="pill">Продукт и&nbsp;цена</span><span class="pill">Страница для&nbsp;частных заказчиков</span><span class="pill">Порядок обработки заявок</span></div></div>
+        <div class="how"><div><ul><li>Предложение «окна для&nbsp;частного дома»: состав, цена, сроки, гарантия, монтаж</li><li>Материалы для&nbsp;архитекторов и&nbsp;строителей</li><li>Заявки: кто и&nbsp;как быстро перезванивает, сценарий разговора</li></ul></div></div>
+        <div class="s-end"><span>50% в&nbsp;начале этапа, 50% после сдачи</span><button type="button" class="btn small" data-tg-btn data-open="Как работаю" data-close="Свернуть"><span data-l>Как работаю</span><span class="ic">+</span></button></div>
+      </div>
+      <div class="stage" data-tg data-m="up" style="--c:var(--accent)">
+        <div class="s-top"><span class="code">1.3</span><div class="s-pr"><b data-kp-v="stage:1.3">220&nbsp;тыс&nbsp;₽</b><span>200–260&nbsp;тыс&nbsp;₽</span></div></div>
+        <div><div class="s-nm">Запуск и&nbsp;проверка рекламы</div><div class="s-when">Май&nbsp;— июнь · 8&nbsp;недель</div></div>
+        <div><div class="s-cap">Что сдаю</div><div class="pills"><span class="pill">Настроенная аналитика</span><span class="pill">Рекламные кампании</span><span class="pill">Стоимость заявки и&nbsp;договора</span></div></div>
+        <div class="how"><div><ul><li>Аналитика до&nbsp;запуска: Метрика, метки, коллтрекинг, учёт до&nbsp;договора</li><li>Пробные кампании: Яндекс Директ, Авито, VK Реклама</li><li>Каждую неделю&nbsp;— донастройка и&nbsp;отчёт</li></ul></div></div>
+        <div class="s-end"><span>Оплата помесячно, в&nbsp;начале месяца</span><button type="button" class="btn small" data-tg-btn data-open="Как работаю" data-close="Свернуть"><span data-l>Как работаю</span><span class="ic">+</span></button></div>
+      </div>
+    </div>
+    <div class="flex near">
+      <div class="panel f3" data-m="up">
+        <div class="cap"><b style="font-weight:600;color:var(--ink)">Как оцениваем результат</b><a href="#analytics">Подробнее&nbsp;— в&nbsp;разделе «Аналитика» →</a></div>
+        <div class="metrics"><div><span class="n">01</span><span class="t">Стоимость целевой заявки</span></div><div><span class="n">02</span><span class="t">Сколько заявок доходит до&nbsp;замера и&nbsp;договора</span></div><div><span class="n">03</span><span class="t">Затраты на&nbsp;договор и&nbsp;их доля в&nbsp;сумме</span></div></div>
+      </div>
+      <div class="panel outline f2" data-m="up" data-d="100">
+        <b style="font-weight:600">Рекламный бюджет&nbsp;— отдельно</b>
+        <div><div style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap"><span class="numeral" style="font-size:clamp(48px,5vw,80px)">100–200</span><span class="mute">тыс&nbsp;₽ в&nbsp;месяц на&nbsp;пробные кампании</span></div><p class="mute" style="margin-top:14px;font-size:15px">Оплачивается напрямую в&nbsp;рекламных кабинетах. Точную сумму предложу по&nbsp;итогам исследования.</p></div>
+      </div>
+    </div>
+    <div class="fold-close"><button type="button" class="btn" data-fold-close>Свернуть раздел <span>↑</span></button></div>
+  </div></div>
+</section>
+
+<!-- НАПРАВЛЕНИЕ 02: исследование региона (тёмная полоса) -->
+<section class="band" id="dir-2" data-fold data-nav="">
+  <div class="wrap">
+    <div class="head">
+      <div class="label">Направление 02<span>Исследование · январь&nbsp;— февраль · <data data-kp-v="dir:region">260&nbsp;тыс&nbsp;₽</data></span></div>
+      <div class="title">
+        <h2><span class="ln"><span data-m="line">Казань</span></span></h2>
+        <p data-m="up">Понять, стоит ли выходить в&nbsp;регион и&nbsp;в какой форме, до&nbsp;расходов на&nbsp;людей, склад и&nbsp;поездки.</p>
+        <div class="pills"><span class="pill">2.1 Исследование · 5&nbsp;недель</span><span class="pill key">Решение&nbsp;— к&nbsp;28 февраля</span></div>
+        <div class="fold-actions"><button type="button" class="btn ghost" data-fold-btn><span data-l>Подробнее</span><span class="ic">+</span></button></div>
+      </div>
+    </div>
+    <div class="fold-body"><div class="fold-inner">
+      <div class="flex">
+        <div class="panel f3" data-m="up">
+          <div class="cap"><span>Ввод жилья · демо-данные</span><a href="#sources">[НУЖНО: источник] ↗</a></div>
+          <div data-kb="compare"><script type="application/json">
+            {"items":[{"v":8,"pre":"+","suf":"%","text":"Регион — рост ввода жилья"},{"v":-3,"pre":"−","suf":"%","text":"Россия в целом"}]}
+          </script></div>
+        </div>
+        <div class="lit f2" data-m="up" data-d="120" style="min-height:420px">
+          <span class="small">Однако</span>
+          <div class="mid">Рост стройки ещё не&nbsp;означает спроса на&nbsp;наш продукт.</div>
+          <p>Важно, что именно строится и&nbsp;кто заказчик.</p>
+        </div>
+      </div>
+      <div class="grid near" data-mg="80">
+        <div class="card tall" data-m="up"><span class="n">01</span><div><h3>Что растёт</h3><p style="margin-top:10px">Жильё, коммерция, социальные объекты&nbsp;— в&nbsp;каких городах.</p></div></div>
+        <div class="card tall" data-m="up"><span class="n">02</span><div><h3>Кто строит</h3><p style="margin-top:10px">Застройщики и&nbsp;подрядчики. Кто принимает решение об&nbsp;окнах.</p></div></div>
+        <div class="card tall" data-m="up"><span class="n">03</span><div><h3>Кто уже там</h3><p style="margin-top:10px">Конкуренты: свой офис, дилер или поставки из&nbsp;других регионов.</p></div></div>
+        <div class="card tall key" data-m="up"><div class="rings"><i></i><i></i><i></i><b></b></div><span class="n">04 · Ограничение</span><div><h3>Логистика</h3><p style="margin-top:10px">Сколько стоит доставка и&nbsp;сколько она добавляет к&nbsp;цене окна.</p></div></div>
+        <div class="card tall" data-m="up"><span class="n">05</span><div><h3>Модели входа</h3><div class="pills" style="margin-top:14px"><span class="pill line">Представитель</span><span class="pill line">Дилер</span><span class="pill line">Склад</span></div><p style="margin-top:10px">Посчитаю затраты по&nbsp;двум-трём моделям.</p></div></div>
+      </div>
+      <div class="wide-stage" data-m="up">
+        <div style="display:flex;flex-direction:column;justify-content:space-between;gap:32px">
+          <div><div class="lbl-acc">2.1 · Исследование</div><div class="mute" style="margin-top:8px;font-size:15px">Январь&nbsp;— февраль · 5&nbsp;недель</div></div>
+          <div><div class="countdown" data-kb="countdown" data-date="2027-02-28" data-suffix="до решения"></div><div class="mute" style="margin-top:14px">Результат&nbsp;— к&nbsp;28 февраля, до&nbsp;планирования бюджета на&nbsp;сезон</div></div>
+          <div style="display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:16px"><span class="price" style="font-size:clamp(26px,2.4vw,36px)" data-kp-v="dir:region">260&nbsp;тыс&nbsp;₽</span><span class="mute" style="font-size:14px">Вилка 240–300&nbsp;тыс&nbsp;₽</span></div>
+        </div>
+        <div><div class="s-cap">Как работаю</div><ul class="bullets"><li>Открытые данные: статистика стройки, крупные проекты, тендеры</li><li>12–15&nbsp;интервью: застройщики, подрядчики, дилеры</li><li>Экономика входа по&nbsp;двум-трём моделям</li></ul></div>
+        <div><div class="s-cap">Результат</div><div data-kb="dots"><script type="application/json">{"total":50,"on":30,"label":"30–50 целевых компаний и объектов"}</script></div>
+          <div class="pills" style="margin-top:18px"><span class="pill">Карта рынка</span><span class="pill">Карта конкурентов</span><span class="pill solid">Решение и&nbsp;план</span></div></div>
+      </div>
+      <div class="fold-close"><button type="button" class="btn" data-fold-close>Свернуть раздел <span>↑</span></button></div>
+    </div></div>
+  </div>
+</section>
+
+<!-- НАПРАВЛЕНИЕ 03: сайт и каталог -->
+<section class="wrap sec" id="dir-3" data-fold data-nav="">
+  <div class="head">
+    <div class="label">Направление 03<span>Январь&nbsp;— май · <data data-kp-v="dir:site">540&nbsp;тыс&nbsp;₽</data></span></div>
+    <div class="title">
+      <h2><span class="ln"><span data-m="line">Сайт и&nbsp;каталог</span></span></h2>
+      <p data-m="up">По&nbsp;сайту и&nbsp;каталогу заказчики проверяют компанию и&nbsp;подбирают решение, а&nbsp;компания видит, кто и&nbsp;что ищет.</p>
+      <div class="pills"><span class="pill">3.1 Аудит и&nbsp;структура · январь</span><span class="pill">3.2 Новый сайт · март&nbsp;— апрель</span><span class="pill">3.3 Каталог · апрель&nbsp;— май</span></div>
+      <div class="fold-actions"><button type="button" class="btn" data-fold-btn><span data-l>Подробнее</span><span class="ic">+</span></button></div>
+    </div>
+  </div>
+  <div class="fold-body"><div class="fold-inner">
+    <div class="flex">
+      <div class="panel f1" data-m="up">
+        <div class="cap"><span>Как распределяется время закупки в&nbsp;B2B</span><a href="https://growthmethod.com/gartner-b2b-buying-journey/" target="_blank" rel="noopener">Gartner ↗</a></div>
+        <div data-kb="waffle"><script type="application/json">
+          {"parts":[{"n":27,"label":"Изучает сам","color":"accent"},{"n":17,"label":"Встречи с поставщиками","color":"ink"}],"rest":{"label":"Остальное","color":"soft"}}
+        </script></div>
+      </div>
+      <div class="f1" style="display:flex;flex-direction:column;justify-content:space-between;gap:40px;padding:clamp(8px,1vw,16px) 0">
+        <h3 class="h3" data-m="up">Сайт работает, когда менеджера рядом нет.</h3>
+        <div class="bignums" data-mg="140">
+          <div data-m="up"><b class="acc" data-m="count" data-to="27" data-suf="%">27%</b><span>заказчик изучает информацию сам</span></div>
+          <div data-m="up"><b data-m="count" data-to="17" data-suf="%">17%</b><span>на&nbsp;встречах с&nbsp;поставщиками</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sub-head"><div class="lbl-acc">Кто изучает сайт</div><h3 class="h3">Четыре посетителя, которых не&nbsp;видит отдел продаж.</h3></div>
+    <div class="after-head" data-kb="sitemap"><script type="application/json">
+      {"url":"teply-kontur.example","badge":"Хостинг в РФ · HTTPS","brand":"Тёплый контур",
+       "blocks":[
+         {"k":"obj","t":"Объекты","sub":"Опыт и портфолио","area":"1 / 1 / 3 / 3"},
+         {"k":"prod","t":"Продукты и системы","sub":"Профили, стеклопакеты","area":"1 / 3 / 2 / 4"},
+         {"k":"pro","t":"Проектировщикам","sub":"Узлы, чертежи","area":"1 / 4 / 2 / 5"},
+         {"k":"docs","t":"Документы","sub":"Для тендеров и проверки","area":"2 / 3 / 3 / 4"},
+         {"k":"priv","t":"Частным заказчикам","sub":"Окна для дома","area":"2 / 4 / 3 / 5"},
+         {"k":"cat","t":"Каталог","sub":"На сайте и в PDF","area":"3 / 1 / 4 / 3"},
+         {"k":"lead","t":"Заявка","sub":"Форма связана с источником","area":"3 / 3 / 4 / 5"}],
+       "audiences":[
+         {"n":"Проектировщик","need":"Ищет узлы и чертежи","hl":["prod","pro","cat"]},
+         {"n":"Служба безопасности застройщика","need":"Проверяет подрядчика","hl":["obj","docs"]},
+         {"n":"Тендерная комиссия","need":"Оценивает опыт","hl":["obj","docs","prod"]},
+         {"n":"Частный заказчик","need":"Сравнивает варианты","hl":["priv","obj","cat","lead"]}]}
+    </script></div>
+
+    <div class="sub-head"><div class="lbl-acc">Этапы</div><h3 class="h3">Сначала структура, затем сайт и&nbsp;каталог.</h3></div>
+    <div class="stages after-head" data-mg="110">
+      <div class="stage" data-tg data-m="up" style="--c:var(--accent-d)">
+        <div class="s-top"><span class="code">3.1</span><div class="s-pr"><b data-kp-v="stage:3.1">100&nbsp;тыс&nbsp;₽</b><span>90–120&nbsp;тыс&nbsp;₽</span></div></div>
+        <div><div class="s-nm">Аудит и&nbsp;структура</div><div class="s-when">Январь · 2&nbsp;недели</div></div>
+        <div><div class="s-cap">Что сдаю</div><div class="pills"><span class="pill">Разбор текущего сайта</span><span class="pill">Структура и&nbsp;прототип</span></div></div>
+        <div class="how"><div><ul><li>Кто приходит на&nbsp;сайт и&nbsp;что ищет</li><li>Что есть у&nbsp;конкурентов</li><li>Система, в&nbsp;которой сотрудники сами обновляют сайт</li></ul></div></div>
+        <div class="s-end"><span>Основа для&nbsp;нового сайта</span><button type="button" class="btn small" data-tg-btn data-open="Как работаю" data-close="Свернуть"><span data-l>Как работаю</span><span class="ic">+</span></button></div>
+      </div>
+      <div class="stage" data-tg data-m="up" style="--c:var(--accent-d)">
+        <div class="s-top"><span class="code">3.2</span><div class="s-pr"><b data-kp-v="stage:3.2">300&nbsp;тыс&nbsp;₽</b><span>260–340&nbsp;тыс&nbsp;₽</span></div></div>
+        <div><div class="s-nm">Дизайн и&nbsp;разработка</div><div class="s-when">Март&nbsp;— апрель · 6&nbsp;недель</div></div>
+        <div><div class="s-cap">Что сдаю</div><div class="pills"><span class="pill">Работающий сайт</span><span class="pill">Инструкция по&nbsp;обновлению</span><span class="pill">Аналитика</span></div></div>
+        <div class="how"><div><ul><li>Разделы: объекты, продукты, документы, страницы для&nbsp;разных заказчиков</li><li>Метрика, цели, связь заявок с&nbsp;источниками</li><li>Запуск и&nbsp;обучение сотрудника</li></ul></div></div>
+        <div class="s-end"><span>50% в&nbsp;начале этапа, 50% после сдачи</span><button type="button" class="btn small" data-tg-btn data-open="Как работаю" data-close="Свернуть"><span data-l>Как работаю</span><span class="ic">+</span></button></div>
+      </div>
+      <div class="stage" data-tg data-m="up" style="--c:var(--accent-d)">
+        <div class="s-top"><span class="code">3.3</span><div class="s-pr"><b data-kp-v="stage:3.3">140&nbsp;тыс&nbsp;₽</b><span>120–160&nbsp;тыс&nbsp;₽</span></div></div>
+        <div><div class="s-nm">Каталог</div><div class="s-when">Апрель&nbsp;— май · 4&nbsp;недели</div></div>
+        <div><div class="s-cap">Что сдаю</div><div class="pills"><span class="pill">Каталог на&nbsp;сайте</span><span class="pill">PDF для&nbsp;рассылки и&nbsp;печати</span></div></div>
+        <div class="how"><div><ul><li>Системы, профили, стеклопакеты, фурнитура, объекты</li><li>На&nbsp;основе имеющихся фотографий и&nbsp;материалов</li></ul></div></div>
+        <div class="s-end"><span>Печать тиража&nbsp;— отдельно</span><button type="button" class="btn small" data-tg-btn data-open="Как работаю" data-close="Свернуть"><span data-l>Как работаю</span><span class="ic">+</span></button></div>
+      </div>
+    </div>
+    <div class="fold-close"><button type="button" class="btn" data-fold-close>Свернуть раздел <span>↑</span></button></div>
+  </div></div>
+</section>
+
+<!-- АНАЛИТИКА: цепочка учёта и путь заявки -->
+<section class="band" id="analytics" data-fold data-nav="">
+  <div class="wrap">
+    <div class="head">
+      <div class="label">Аналитика<span>Общая для&nbsp;всех направлений</span></div>
+      <div class="title">
+        <h2><span class="ln"><span data-m="line">Сначала учёт, потом рекламный бюджет.</span></span></h2>
+        <p data-m="up">Метрику, метки, коллтрекинг и&nbsp;учёт до&nbsp;договора настраиваю до&nbsp;первой кампании. Решения по&nbsp;бюджету принимаем по&nbsp;стоимости заявки и&nbsp;договора.</p>
+        <div class="fold-actions"><button type="button" class="btn ghost" data-fold-btn><span data-l>Подробнее</span><span class="ic">+</span></button></div>
+      </div>
+    </div>
+    <div class="fold-body"><div class="fold-inner">
+      <div class="chain" style="margin-top:clamp(40px,5vw,72px)" data-mg="90">
+        <div data-m="up"><div class="flow"></div><span class="n">01</span><div class="t">Яндекс Метрика</div><div class="d">Цели на&nbsp;сайте и&nbsp;посадочных страницах</div></div>
+        <div data-m="up"><div class="flow"></div><span class="n">02</span><div class="t">UTM-метки</div><div class="d">В&nbsp;каждой кампании и&nbsp;ссылке</div></div>
+        <div data-m="up"><div class="flow"></div><span class="n">03</span><div class="t">Коллтрекинг</div><div class="d">Видно, откуда пришёл каждый звонок</div></div>
+        <div data-m="up"><div class="flow"></div><span class="n">04</span><div class="t">Учёт до&nbsp;договора</div><div class="d">Таблица или CRM со&nbsp;статусами</div></div>
+        <div data-m="up"><div class="flow"></div><span class="n">05</span><div class="t">Сводный отчёт</div><div class="d">Каждую неделю; раз в&nbsp;месяц&nbsp;— разбор с&nbsp;выводами</div></div>
+      </div>
+      <div data-kb="funnel" data-m="up"><script type="application/json">
+        {"stages":["Заявка","Целевая","Замер или расчёт","КП","Договор"],"caption":"Путь заявки: каждая точка — одна заявка","note":"Это иллюстрация. Реальные цифры — в отчёте с первой недели"}
+      </script></div>
+      <div class="kpis" data-mg="100">
+        <div data-m="up"><span class="small">Показатель 1</span><span class="t">Стоимость целевой заявки</span></div>
+        <div data-m="up"><span class="small">Показатель 2</span><span class="t">Затраты на&nbsp;один договор и&nbsp;их доля в&nbsp;его сумме</span></div>
+      </div>
+      <p style="margin-top:24px;font-size:clamp(18px,1.5vw,22px);line-height:1.4;max-width:52ch">По&nbsp;этим двум показателям и&nbsp;решаем, сколько вкладывать в&nbsp;рекламу.</p>
+      <div class="fold-close"><button type="button" class="btn" data-fold-close>Свернуть раздел <span>↑</span></button></div>
+    </div></div>
+  </div>
+</section>
+
+<!-- ГРАФИК: вкладки-причины подсвечивают нужные полосы -->
+<section class="wrap sec" id="plan" data-fold data-nav="">
+  <div class="head">
+    <div class="label">График<span>Январь&nbsp;— июнь 2027</span></div>
+    <div class="title">
+      <h2><span class="ln"><span data-m="line">Шесть месяцев, этапы идут по&nbsp;очереди.</span></span></h2>
+      <p data-m="up">Оба исследования&nbsp;— в&nbsp;январе и&nbsp;феврале, реклама&nbsp;— к&nbsp;сезону, новый сайт&nbsp;— после исследований.</p>
+      <div class="fold-actions"><button type="button" class="btn" data-fold-btn><span data-l>Подробнее</span><span class="ic">+</span></button></div>
+    </div>
+  </div>
+  <div class="fold-body"><div class="fold-inner">
+    <div style="margin-top:clamp(40px,5vw,72px)" data-kb="gantt"><script type="application/json">
+      {"months":["Январь","Февраль","Март","Апрель","Май","Июнь"],
+       "lanes":[
+         {"name":"Частные дома","color":"accent","bars":[{"id":"a1","a":0.04,"b":1.6,"t":"1.1 Исследование"},{"id":"a2","a":2.05,"b":2.85,"t":"1.2 Предложение"},{"id":"an","a":2.9,"b":3.9,"t":"Аналитика","bg":"light","fg":"#0f1412"},{"id":"a3","a":4.0,"b":5.96,"t":"1.3 Реклама"}]},
+         {"name":"Казань","color":"ink","bars":[{"id":"b1","a":0.04,"b":1.95,"t":"2.1 Исследование"}]},
+         {"name":"Сайт и каталог","color":"light","fg":"#0f1412","bars":[{"id":"c1","a":0.04,"b":0.9,"t":"3.1 Структура"},{"id":"c2","a":2.05,"b":3.5,"t":"3.2 Новый сайт"},{"id":"c3","a":3.55,"b":4.96,"t":"3.3 Каталог"}]}],
+       "marks":[
+         {"id":"season","type":"band","a":4,"b":6,"label":"Сезон частного строительства"},
+         {"id":"hol","type":"hatch","a":0,"b":0.26,"label":"Праздники"},
+         {"id":"dl","type":"line","a":1.95,"label":"28 февраля"}],
+       "reasons":[
+         {"t":"Весь план","txt":"Январские праздники учтены: в начале января работ меньше.","hl":null,"show":["hol"]},
+         {"t":"Два исследования","txt":"Идут параллельно, их темп задают интервью: пока ждём ответов по одному направлению, работаю над другим.","hl":["a1","b1"]},
+         {"t":"Регион к 28 февраля","txt":"Решение по Казани успевает к планированию бюджета на сезон.","hl":["b1"],"show":["dl"]},
+         {"t":"Реклама к сезону","txt":"Владельцы домов выбирают окна весной и летом, поэтому реклама стартует к сезону.","hl":["an","a3"],"show":["season"]},
+         {"t":"Сайт после исследований","txt":"Новый сайт делаем, когда станет ясно, что на нём должно быть.","hl":["c1","c2","c3"]}]}
+    </script></div>
+    <div class="fold-close"><button type="button" class="btn" data-fold-close>Свернуть раздел <span>↑</span></button></div>
+  </div></div>
+</section>
+
+<!-- СВЯЗЬ: открыт сразу -->
+<section class="band" id="com" data-fold data-nav="com">
+  <div class="wrap">
+    <div class="head">
+      <div class="label">Связь и&nbsp;порядок работы<span>Работаю удалённо</span></div>
+      <div class="title">
+        <h2><span class="ln"><span data-m="line">Как будем работать на&nbsp;расстоянии.</span></span></h2>
+        <p data-m="up">Подстроюсь под&nbsp;связь, которая уже есть в&nbsp;компании. Сотрудникам достаточно открыть ссылку или ответить на&nbsp;звонок.</p>
+        <div class="pills"><span class="pill key">Яндекс Телемост</span><span class="pill">MAX, VK Мессенджер</span><span class="pill">Телефон и&nbsp;почта</span><span class="pill">Встреча раз в&nbsp;неделю</span><span class="pill">Отчёт по&nbsp;пятницам</span></div>
+        <div class="fold-actions"><button type="button" class="btn ghost" data-fold-btn><span data-l>Подробнее</span><span class="ic">+</span></button></div>
+      </div>
+    </div>
+    <div class="fold-body" data-open><div class="fold-inner">
+      <div class="grid" data-mg="80" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))">
+        <div class="card tall key" data-m="up"><span class="n">Видеовстречи</span><div><h3>Яндекс Телемост</h3><p style="margin-top:10px">Пришлю ссылку&nbsp;— встреча откроется в&nbsp;браузере или в&nbsp;приложении, с&nbsp;компьютера или с&nbsp;телефона.</p></div></div>
+        <div class="card tall" data-m="up"><span class="n">Переписка</span><div><h3>Чат там, где удобно Вам</h3><p style="margin-top:10px">MAX, VK Мессенджер или корпоративный чат&nbsp;— зарегистрируюсь в&nbsp;любом сервисе, которым пользуется команда.</p></div></div>
+        <div class="card tall" data-m="up"><span class="n">Телефон и&nbsp;почта</span><div><h3>Для&nbsp;срочного и&nbsp;для документов</h3><p style="margin-top:10px">Срочный вопрос&nbsp;— звонок. Договоры, акты и&nbsp;отчёты&nbsp;— почтой.</p></div></div>
+        <div class="card tall" data-m="up"><span class="n">Материалы</span><div><h3>Всё в&nbsp;одной папке</h3><p style="margin-top:10px">Отчёты, записи встреч, таблицы и&nbsp;макеты&nbsp;— в&nbsp;общей папке на&nbsp;Яндекс Диске.</p></div></div>
+      </div>
+      <div class="panel white" data-m="up" style="margin-top:12px">
+        <div style="display:flex;flex-wrap:wrap;gap:12px 48px;justify-content:space-between;align-items:flex-end">
+          <div><div class="lbl-acc">Ритм работы</div><h3 class="h3" style="margin-top:10px;font-size:clamp(28px,3vw,48px)">Каждую неделю видно, что сделано.</h3></div>
+          <p style="flex:0 1 420px;font-size:15px;line-height:1.5">Расписание ниже&nbsp;— договорённость, которую мы фиксируем в&nbsp;первую неделю.</p>
+        </div>
+        <ol class="rhythm" data-mg="70" style="margin-top:4px">
+          <li data-m="up"><span class="n">Понедельник</span><span class="t">Встреча с&nbsp;руководителем</span><span class="d">30–60&nbsp;минут: что сделано, что дальше, какие нужны решения.</span></li>
+          <li data-m="up"><span class="n">Каждый день</span><span class="t">На&nbsp;связи в&nbsp;рабочее время</span><span class="d">Отвечаю в&nbsp;течение рабочего дня. Срочное&nbsp;— звонком.</span></li>
+          <li data-m="up"><span class="n">Пятница</span><span class="t">Письменный отчёт</span><span class="d">Что сделано, цифры, планы и&nbsp;вопросы&nbsp;— коротко.</span></li>
+          <li data-m="up"><span class="n">Раз в&nbsp;месяц</span><span class="t">Разбор с&nbsp;выводами</span><span class="d">Показатели по&nbsp;направлениям и&nbsp;рекомендации по&nbsp;бюджету.</span></li>
+          <li class="acc" data-m="up"><span class="n">Конец этапа</span><span class="t">Сдача по&nbsp;спецификации</span><span class="d">Показываю результат, передаю материалы, подписываем акт.</span></li>
+        </ol>
+      </div>
+      <div class="fold-close"><button type="button" class="btn" data-fold-close>Свернуть раздел <span>↑</span></button></div>
+    </div></div>
+  </div>
+</section>
+
+<!-- СТОИМОСТЬ: все цифры — в #kp-data внизу страницы -->
+<section class="wrap sec" id="price" data-fold data-nav="price">
+  <div class="head">
+    <div class="label">Стоимость и&nbsp;оплата<span>Отметьте направления</span></div>
+    <div class="title">
+      <h2><span class="ln"><span data-m="line">Оплата по&nbsp;этапам. Остановиться можно после любого.</span></span></h2>
+      <p data-m="up">Каждый этап&nbsp;— отдельная спецификация к&nbsp;договору: что делаю, что Вы получаете, срок и&nbsp;сумма. Половина&nbsp;— в&nbsp;начале этапа, половина&nbsp;— после сдачи.</p>
+      <div class="fold-actions"><button type="button" class="btn" data-fold-btn><span data-l>Подробнее</span><span class="ic">+</span></button></div>
+    </div>
+  </div>
+  <div class="fold-body" data-open><div class="fold-inner">
+    <div class="calc">
+      <div>
+        <div class="dirs" data-kp="dirs"></div>
+        <div class="total">
+          <div class="lbl"><span data-kp="total-label">Итого</span><span class="disc" data-kp="disc" hidden>Скидка за&nbsp;пакет</span></div>
+          <div class="val" data-kp="total">—</div>
+          <div class="hint" data-kp="total-hint"></div>
+        </div>
+        <p class="reco"><b>Рекомендую взять все три направления.</b> Исследование подскажет, какие страницы нужны частным заказчикам, а&nbsp;сайт понадобится и&nbsp;для рекламы, и&nbsp;для продаж в&nbsp;регионе.</p>
+      </div>
+      <div class="chart">
+        <h3>Платежи по&nbsp;месяцам, тыс&nbsp;₽</h3>
+        <div data-kp="months"></div>
+        <p class="note">Из&nbsp;чего складывается каждый платёж&nbsp;— в&nbsp;спецификациях ниже.</p>
+      </div>
+    </div>
+    <div class="specs">
+      <div class="specs-head"><div><div class="lbl-acc">Спецификации и&nbsp;платежи</div><h3 class="h3">За&nbsp;что каждый платёж.</h3></div><p>К&nbsp;договору прилагается спецификация на&nbsp;каждый этап: состав работ, результат, срок, сумма и&nbsp;порядок оплаты. Нажмите на&nbsp;строку, чтобы раскрыть её.</p></div>
+      <div data-kp="specs"></div>
+      <div class="spec-foot" data-kp="spec-foot"></div>
+    </div>
+    <div class="terms" data-mg="80">
+      <div data-m="up"><b>50%</b><span>в&nbsp;начале этапа, при&nbsp;подписании спецификации</span></div>
+      <div data-m="up"><b>50%</b><span>после сдачи этапа и&nbsp;подписания акта</span></div>
+      <div data-m="up"><b class="w">Помесячно</b><span>этап 1.3 (реклама)&nbsp;— в&nbsp;начале каждого месяца</span></div>
+      <div class="acc" data-m="up"><b class="w">Остановка</b><span>после любого этапа, без&nbsp;обязательств по&nbsp;следующим</span></div>
+    </div>
+    <div class="dark-box" data-m="up">
+      <div class="l"><div class="small">Договор и&nbsp;документы</div><div class="t">[НУЖНО: форма работы&nbsp;— самозанятый, ИП или ООО]</div><p>[НУЖНО: налог и&nbsp;документы для&nbsp;этой формы]</p></div>
+      <ul class="dash-list"><li>Договор оказания услуг, к&nbsp;нему&nbsp;— спецификация на&nbsp;каждый этап</li><li>Каждый этап закрываем актом</li><li>Рекламный бюджет оплачиваете напрямую в&nbsp;рекламных кабинетах</li><li>Командировки&nbsp;— по&nbsp;согласованию и&nbsp;за счёт компании</li></ul>
+    </div>
+    <div class="fold-close"><button type="button" class="btn" data-fold-close>Свернуть раздел <span>↑</span></button></div>
+  </div></div>
+</section>
+
+<!-- ЧТО НУЖНО ОТ КОМПАНИИ -->
+<section class="wrap sec" id="needs" data-fold data-nav="">
+  <div class="head">
+    <div class="label">Что нужно от&nbsp;компании<span>И&nbsp;что не&nbsp;входит в&nbsp;предложение</span></div>
+    <div class="title">
+      <h2><span class="ln"><span data-m="line">Что потребуется с&nbsp;Вашей стороны.</span></span></h2>
+      <p data-m="up">Главное условие&nbsp;— сотрудник, который с&nbsp;первого дня обрабатывает заявки. Кроме того: еженедельная встреча, контактные лица, данные о&nbsp;продукции и&nbsp;доступы.</p>
+      <div class="fold-actions"><button type="button" class="btn" data-fold-btn><span data-l>Подробнее</span><span class="ic">+</span></button></div>
+    </div>
+  </div>
+  <div class="fold-body"><div class="fold-inner">
+    <div class="grid tight" data-mg="50" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))">
+      <div class="lit tile wide" data-m="up" style="flex-direction:row;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 40px;border-radius:22px">
+        <div style="flex:1 1 420px"><span class="small">Условие запуска рекламы</span><div class="mid" style="margin-top:12px;font-size:clamp(26px,3vw,48px)">Сотрудник, который с&nbsp;первого дня обрабатывает заявки.</div></div>
+        <p style="flex:0 1 320px;font-size:16px">Без&nbsp;него рекламный бюджет уйдёт впустую.</p>
+      </div>
+      <div class="tile" data-m="up"><span class="n">01</span><span class="t">Еженедельная встреча с&nbsp;руководителем, 30–60&nbsp;минут</span></div>
+      <div class="tile" data-m="up"><span class="n">02</span><span class="t">Контактное лицо по&nbsp;каждому направлению</span></div>
+      <div class="tile" data-m="up"><span class="n">03</span><span class="t">Данные о&nbsp;продукции: системы, цены, себестоимость</span></div>
+      <div class="tile" data-m="up"><span class="n">04</span><span class="t">Фото, презентации и&nbsp;материалы компании</span></div>
+      <div class="tile" data-m="up"><span class="n">05</span><span class="t">Доступ к&nbsp;домену, хостингу и&nbsp;аналитике сайта</span></div>
+      <div class="tile" data-m="up"><span class="n">06</span><span class="t">Контакты для&nbsp;интервью: заказчики, партнёры, монтажники</span></div>
+    </div>
+    <div class="dark-box" data-m="up">
+      <div class="l"><div class="small">Что не&nbsp;входит в&nbsp;предложение</div><div class="t">Границы работы.</div></div>
+      <ul class="dash-list"><li>Рекламный бюджет</li><li>Обзвон заявок: порядок выстраиваю я, звонят Ваши сотрудники</li><li>Новая фото- и&nbsp;видеосъёмка, печать каталога</li><li>Запуск продаж в&nbsp;регионе&nbsp;— оцениваю отдельно</li></ul>
+    </div>
+    <div class="fold-close"><button type="button" class="btn" data-fold-close>Свернуть раздел <span>↑</span></button></div>
+  </div></div>
+</section>
+
+<!-- РИСКИ -->
+<section class="wrap sec" id="risks" data-fold data-nav="">
+  <div class="head">
+    <div class="label">Риски<span>Пять рисков</span></div>
+    <div class="title">
+      <h2><span class="ln"><span data-m="line">Риски и&nbsp;как их снижаем.</span></span></h2>
+      <p data-m="up">Недостаток спроса, обработка заявок, задержки материалов, перегрузка и&nbsp;удалённая работа&nbsp;— что делаем с&nbsp;каждым.</p>
+      <div class="fold-actions"><button type="button" class="btn" data-fold-btn><span data-l>Подробнее</span><span class="ic">+</span></button></div>
+    </div>
+  </div>
+  <div class="fold-body"><div class="fold-inner">
+    <div class="acc-list">
+      <div class="acc-item open" data-tg><button type="button" data-tg-btn><span class="an">01</span><span class="at">Спроса у&nbsp;частных заказчиков может не&nbsp;хватить</span><span class="ap">+</span></button><div class="ab"><div><p>Исследование идёт первым и&nbsp;заканчивается решением. Если решим не&nbsp;входить, компания платит только за&nbsp;исследование.</p></div></div></div>
+      <div class="acc-item" data-tg><button type="button" data-tg-btn><span class="an">02</span><span class="at">Заявки некому быстро обрабатывать</span><span class="ap">+</span></button><div class="ab"><div><p>Порядок работы с&nbsp;заявками и&nbsp;ответственный сотрудник&nbsp;— условие запуска рекламы.</p></div></div></div>
+      <div class="acc-item" data-tg><button type="button" data-tg-btn><span class="an">03</span><span class="at">Задерживаются данные и&nbsp;материалы для&nbsp;сайта</span><span class="ap">+</span></button><div class="ab"><div><p>Список нужного&nbsp;— в&nbsp;первую неделю. Сроки сдвигаются на&nbsp;время задержки.</p></div></div></div>
+      <div class="acc-item" data-tg><button type="button" data-tg-btn><span class="an">04</span><span class="at">Перегрузка параллельной работой</span><span class="ap">+</span></button><div class="ab"><div><p>Этапы разнесены по&nbsp;времени. Новая задача сдвигает текущие и&nbsp;не добавляется к&nbsp;ним поверх.</p></div></div></div>
+      <div class="acc-item" data-tg><button type="button" data-tg-btn><span class="an">05</span><span class="at">Удалённая работа покажется непрозрачной</span><span class="ap">+</span></button><div class="ab"><div><p>Каждую неделю&nbsp;— встреча и&nbsp;письменный отчёт, материалы в&nbsp;общей папке, этапы сдаются по&nbsp;спецификациям с&nbsp;актом.</p></div></div></div>
+    </div>
+    <div class="fold-close"><button type="button" class="btn" data-fold-close>Свернуть раздел <span>↑</span></button></div>
+  </div></div>
+</section>
+
+<!-- ФИНАЛ -->
+<section class="final" id="next" data-nav="">
+  <div class="box">
+    <div class="outs">
+      <span>К&nbsp;концу июня</span>
+      <ol data-mg="100"><li data-m="up">Направление частных домов проверено на&nbsp;деле&nbsp;— или закрыто по&nbsp;расчёту.</li><li data-m="up">Есть решение по&nbsp;Казани.</li><li class="dim" data-m="up">Сайт и&nbsp;каталог работают, аналитика настроена.</li></ol>
+    </div>
+    <div class="act">
+      <div><div class="small">Дальше решаем вместе</div><div class="pills"><span class="pill">Следующие направления</span><span class="pill">Постоянная работа маркетолога</span><span class="pill">Передача дел Вашей команде</span></div></div>
+      <div class="go"><a href="#com">Как со&nbsp;мной связаться →</a><a class="btn lg" href="#com">[НУЖНО: контакт] Начать в&nbsp;январе <span>→</span></a></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot" id="sources">
+  <div class="cols">
+    <div class="fl"><b>Ирина Белова × Тёплый контур</b><span>Подготовила Ирина Белова · декабрь 2026</span><span>[НУЖНО: форма работы]</span><a href="#top" style="margin-top:8px">↑ Наверх</a><span style="margin-top:16px">Сделано в&nbsp;kp-studio · by Mindhalla</span></div>
+    <div class="fr"><b>Источники</b><a class="ext" href="https://growthmethod.com/gartner-b2b-buying-journey/" target="_blank" rel="noopener">Gartner о&nbsp;пути B2B-покупателя&nbsp;— обзор исследования</a><span>[НУЖНО: источники данных по&nbsp;рынку и&nbsp;региону]</span></div>
+  </div>
+</footer>
+
+<!-- ДАННЫЕ О СТОИМОСТИ: единственный источник цифр калькулятора, графика платежей и спецификаций -->
+<script type="application/json" id="kp-data">
+{
+  "currency": "₽", "unit": "тыс ₽", "scale": 1000,
+  "months": ["Янв", "Фев", "Мар", "Апр", "Май", "Июн"],
+  "monthsFull": ["Январь", "Февраль", "Март", "Апрель", "Май", "Июнь"],
+  "package": { "total": 1250, "label": "Итого, пакет из трёх направлений" },
+  "directions": [
+    { "id": "homes", "name": "Частные дома", "color": "#3b7a67", "range": [500, 650] },
+    { "id": "region", "name": "Казань", "color": "#0f1412", "range": [240, 300] },
+    { "id": "site", "name": "Сайт и каталог", "color": "#86c4ad", "range": [470, 620] }
+  ],
+  "stages": [
+    { "code": "1.1", "dir": "homes", "title": "Исследование частных заказчиков", "when": "Январь — февраль · 5 недель",
+      "pays": [{ "m": 0, "k": "аванс 50%", "v": 100 }, { "m": 1, "k": "расчёт 50%", "v": 100 }],
+      "does": ["12–15 интервью", "Конкуренты и цены", "Экономика заказа"], "gets": ["Отчёт", "Портрет заказчика", "Решение: входить или нет"],
+      "note": "Этап сдан, когда Вы приняли решение о следующем." },
+    { "code": "2.1", "dir": "region", "title": "Исследование региона", "when": "Январь — февраль · 5 недель",
+      "pays": [{ "m": 0, "k": "аванс 50%", "v": 130 }, { "m": 1, "k": "расчёт 50%", "v": 130 }],
+      "does": ["Открытые данные и тендеры", "12–15 интервью", "Экономика входа"], "gets": ["Карта рынка", "30–50 целевых компаний", "Решение и план"],
+      "note": "Результат — к 28 февраля." },
+    { "code": "3.1", "dir": "site", "title": "Аудит и структура сайта", "when": "Январь · 2 недели",
+      "pays": [{ "m": 0, "k": "аванс 50%", "v": 50 }, { "m": 0, "k": "расчёт 50%", "v": 50 }],
+      "does": ["Разбор текущего сайта", "Структура и прототип"], "gets": ["Прототип", "Список материалов"] },
+    { "code": "1.2", "dir": "homes", "title": "Предложение для частных заказчиков", "when": "Март · 3 недели",
+      "pays": [{ "m": 2, "k": "аванс 50%", "v": 70 }, { "m": 3, "k": "расчёт 50%", "v": 70 }],
+      "does": ["Состав и цена", "Материалы для партнёров", "Порядок обработки заявок"], "gets": ["Продукт и цена", "Страница для частных заказчиков"],
+      "note": "Подписываем, только если по итогам исследования решили входить." },
+    { "code": "3.2", "dir": "site", "title": "Новый сайт: дизайн и разработка", "when": "Март — апрель · 6 недель",
+      "pays": [{ "m": 2, "k": "аванс 50%", "v": 150 }, { "m": 3, "k": "расчёт 50%", "v": 150 }],
+      "does": ["Разделы для разных заказчиков", "Аналитика и формы заявок"], "gets": ["Работающий сайт", "Инструкция по обновлению"] },
+    { "code": "3.3", "dir": "site", "title": "Каталог", "when": "Апрель — май · 4 недели",
+      "pays": [{ "m": 3, "k": "аванс 50%", "v": 70 }, { "m": 4, "k": "расчёт 50%", "v": 70 }],
+      "does": ["Системы, профили, объекты"], "gets": ["Каталог на сайте", "PDF"], "note": "Печать тиража — отдельно." },
+    { "code": "1.3", "dir": "homes", "title": "Запуск и проверка рекламы", "when": "Май — июнь · 8 недель",
+      "pays": [{ "m": 4, "k": "за май", "v": 110 }, { "m": 5, "k": "за июнь", "v": 110 }],
+      "does": ["Аналитика до запуска", "Пробные кампании", "Еженедельный отчёт"], "gets": ["Стоимость заявки и договора", "Решение о расширении"],
+      "note": "Оплата помесячно. Рекламный бюджет — отдельно." }
+  ]
+}
+</script>
+<script src="assets/kp-charts.js"></script>
+<script src="assets/kp.js"></script>
+<script src="assets/kp-blocks.js"></script>
+</body>
+</html>
