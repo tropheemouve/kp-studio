@@ -108,16 +108,30 @@ def hero():
     <tspan x="56" y="430">и публикует её на Firebase Hosting.</tspan>
   </text>
 </g>
-<text x="1144" y="430" text-anchor="end" font-family="{MONO}" font-size="18" fill="{MUTE}">v1.4.0 · 4 стиля · MIT</text>
+<text x="1144" y="430" text-anchor="end" font-family="{MONO}" font-size="18" fill="{MUTE}">v1.5.0 · 4 стиля · MIT</text>
 </svg>
 ''')
     (OUT / "hero.svg").write_text("".join(s), encoding="utf-8")
 
 
 # ---------------------------------------------------------------- mechanism
-def arrow(x1, y1, x2, y2, color=MUTE):
+CONN = "#9AA49E"   # цвет соединителей
+
+
+def arrow(x1, y1, x2, y2, color=CONN):
+    """Прямая стрелка по горизонтали или вертикали; остриё ровно в (x2, y2)."""
+    if y1 == y2:
+        d = 1 if x2 > x1 else -1
+        head = f"M{x2-9*d} {y2-6} L{x2} {y2} L{x2-9*d} {y2+6}"
+    else:
+        d = 1 if y2 > y1 else -1
+        head = f"M{x2-6} {y2-9*d} L{x2} {y2} L{x2+6} {y2-9*d}"
     return (f'<path d="M{x1} {y1} L{x2} {y2}" stroke="{color}" stroke-width="2" fill="none"/>'
-            f'<path d="M{x2-9} {y2-6} L{x2} {y2} L{x2-9} {y2+6}" stroke="{color}" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>')
+            f'<path d="{head}" stroke="{color}" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>')
+
+
+def line(d, color=CONN):
+    return f'<path d="{d}" stroke="{color}" stroke-width="2" fill="none" stroke-linejoin="round"/>'
 
 
 def chip(x, y, w, text, mono=False, fill="#FFFFFF", stroke=LINE, color=INK, size=20):
@@ -135,49 +149,60 @@ def mechanism():
               "записаны в одном блоке данных, из него считаются калькулятор, скидка за пакет, график оплат, "
               "спецификации и цены в карточках и заголовках.")]
     s.append(f'<rect width="{W}" height="{H}" rx="24" fill="#F6F7F5"/>\n'
-             f'<rect x="0.5" y="0.5" width="1199" height="639" rx="23.5" fill="none" stroke="{LINE}"/>\n')
-    # панель 1
-    s.append(f'<text x="56" y="70" font-family="{SANS}" font-size="30" font-weight="600" fill="{INK}">Цвета — с сайта клиента</text>')
+             f'<rect x="0.5" y="0.5" width="{W-1}" height="{H-1}" rx="23.5" fill="none" stroke="{LINE}"/>\n')
+    # ---- панель 1: источники → brand.py → две палитры
+    s.append(f'<text x="56" y="72" font-family="{SANS}" font-size="30" font-weight="600" fill="{INK}">Цвета — с сайта клиента</text>')
     srcs = ["логотип в шапке", "theme-color", "CSS-переменные", "кнопки и ссылки", "снимок экрана"]
-    for i, t in enumerate(srcs):
-        y = 100 + i * 48
-        s.append(chip(56, y, 236, t, mono=(t == "theme-color")))
-        s.append(arrow(296, y + 20, 360, 220) if False else
-                 f'<path d="M292 {y+20} C330 {y+20} 330 220 372 220" stroke="#B9C2BC" stroke-width="2" fill="none"/>')
-    s.append(arrow(372, 220, 380, 220, "#B9C2BC"))
-    s.append(f'<rect x="384" y="186" width="176" height="68" rx="14" fill="{DARK}"/>'
-             f'<text x="472" y="229" text-anchor="middle" font-family="{MONO}" font-size="22" fill="#FFFFFF">brand.py</text>')
-    s.append(f'<text x="472" y="284" text-anchor="middle" font-family="{SANS}" font-size="18" fill="{MUTE}">проверка контраста</text>')
-    s.append(arrow(564, 205, 640, 160))
-    s.append(arrow(564, 236, 640, 290))
-    # палитры
+    cx0, cw, bus1 = 56, 236, 324           # чипы и сборная шина
+    cys = [104 + i * 48 + 20 for i in range(5)]   # центры чипов: 124 … 316, середина 220
+    mid = cys[2]
+    for t, cy in zip(srcs, cys):
+        s.append(chip(cx0, cy - 20, cw, t, mono=(t == "theme-color")))
+        s.append(line(f"M{cx0+cw} {cy} H{bus1}"))
+    s.append(line(f"M{bus1} {cys[0]} V{cys[-1]}"))
+    bx, bw, bh = 372, 176, 68
+    s.append(arrow(bus1, mid, bx, mid))
+    s.append(f'<rect x="{bx}" y="{mid-bh//2}" width="{bw}" height="{bh}" rx="14" fill="{DARK}"/>'
+             f'<text x="{bx+bw//2}" y="{mid+8}" text-anchor="middle" font-family="{MONO}" font-size="22" fill="#FFFFFF">brand.py</text>')
+    s.append(f'<text x="{bx+bw//2}" y="{mid+bh//2+30}" text-anchor="middle" font-family="{SANS}" font-size="18" fill="{MUTE}">проверка контраста</text>')
+    bus2, px = 588, 632
     muted = ["#0F2A21", "#1E4D3C", ACC, "#9CC9B4", ACC_L]
     vivid = ["#3A0306", "#8E0A10", RED, "#F6A3A6", "#FDEBEC"]
-    for (yy, name, sub, cols) in ((112, "приглушённая", "по умолчанию", muted), (242, "яркая", "--mood vivid", vivid)):
-        s.append(f'<text x="652" y="{yy+20}" font-family="{SANS}" font-size="22" font-weight="600" fill="{INK}">{name}'
+    rows = ((mid - 56, "приглушённая", "по умолчанию", muted), (mid + 56, "яркая", "--mood vivid", vivid))
+    s.append(line(f"M{bx+bw} {mid} H{bus2}"))
+    s.append(line(f"M{bus2} {rows[0][0]} V{rows[1][0]}"))
+    for (cy, name, sub, cols) in rows:
+        s.append(arrow(bus2, cy, px, cy))
+        s.append(f'<text x="{px}" y="{cy-40}" font-family="{SANS}" font-size="22" font-weight="600" fill="{INK}">{name}'
                  f'<tspan dx="12" font-family="{MONO if sub.startswith("--") else SANS}" font-size="18" font-weight="400" fill="{MUTE}">{sub}</tspan></text>')
         for i, c in enumerate(cols):
-            s.append(f'<rect x="{652+i*98}" y="{yy+36}" width="88" height="56" rx="10" fill="{c}" stroke="#00000014"/>')
+            s.append(f'<rect x="{px+i*104}" y="{cy-24}" width="96" height="48" rx="10" fill="{c}" stroke="#00000014"/>')
     # разделитель
-    s.append(f'<path d="M56 372 H1144" stroke="{LINE}" stroke-width="2"/>')
-    # панель 2
-    s.append(f'<text x="56" y="430" font-family="{SANS}" font-size="30" font-weight="600" fill="{INK}">Цифры — в одном месте</text>')
-    s.append(f'<rect x="56" y="476" width="300" height="104" rx="16" fill="{DARK}"/>'
-             f'<text x="80" y="518" font-family="{MONO}" font-size="22" fill="{GLOW}">#kp-data</text>'
-             f'<text x="80" y="552" font-family="{SANS}" font-size="20" fill="#FFFFFF">цены и платежи</text>')
-    outs = ["калькулятор", "скидка за пакет", "график оплат", "спецификации", "цены в карточках и заголовках"]
-    pos = [(436, 452, 190), (646, 452, 214), (880, 452, 182), (436, 532, 194), (650, 532, 342)]
-    for (x, y, w), t in zip(pos, outs):
-        s.append(chip(x, y, w, t))
-    s.append(arrow(360, 528, 424, 472))
-    s.append(arrow(360, 528, 424, 552))
+    s.append(f'<path d="M56 376 H1144" stroke="{LINE}" stroke-width="2"/>')
+    # ---- панель 2: #kp-data → всё, что из него считается
+    s.append(f'<text x="56" y="436" font-family="{SANS}" font-size="30" font-weight="600" fill="{INK}">Цифры — в одном месте</text>')
+    c2 = 528
+    s.append(f'<rect x="56" y="{c2-56}" width="268" height="112" rx="16" fill="{DARK}"/>'
+             f'<text x="84" y="{c2-8}" font-family="{MONO}" font-size="22" fill="{GLOW}">#kp-data</text>'
+             f'<text x="84" y="{c2+28}" font-family="{SANS}" font-size="20" fill="#FFFFFF">цены и платежи</text>')
+    gx, gy, gw, gh = 372, c2 - 68, 772, 136
+    s.append(arrow(324, c2, gx, c2))
+    s.append(f'<rect x="{gx}" y="{gy}" width="{gw}" height="{gh}" rx="20" fill="#FFFFFF" stroke="{LINE}" stroke-width="1.5"/>')
+    rows2 = [[("калькулятор", 170), ("скидка за пакет", 202), ("график оплат", 170)],
+             [("спецификации", 180), ("цены в карточках и заголовках", 330)]]
+    for r, row in enumerate(rows2):
+        x = gx + 20
+        y = gy + 20 + r * 56
+        for t, w in row:
+            s.append(chip(x, y, w, t, fill="#F4F6F4"))
+            x += w + 12
     s.append('</svg>\n')
     (OUT / "mechanism.svg").write_text("".join(s), encoding="utf-8")
 
 
 # ---------------------------------------------------------------- workflow
 def workflow():
-    W, H = 1200, 500
+    W, H = 1200, 556
     steps = [
         ("01", "Клиент и сайт", ["«Сделай КП для…»", "и адрес сайта"], "Вы"),
         ("02", "Исследование", ["открытые сведения", "и палитра с сайта"], "агент"),
@@ -192,7 +217,7 @@ def workflow():
               "04 Страница: пресет, стиль, текст, схемы, оплата по этапам. 05 Проверка: qa.py и снимки всей "
               "страницы и телефона. 06 Ссылка: публикация на Firebase Hosting после Вашего «да».")]
     s.append(f'<rect width="{W}" height="{H}" rx="24" fill="#FFFFFF"/>\n'
-             f'<rect x="0.5" y="0.5" width="1199" height="499" rx="23.5" fill="none" stroke="{LINE}"/>\n')
+             f'<rect x="0.5" y="0.5" width="{W-1}" height="{H-1}" rx="23.5" fill="none" stroke="{LINE}"/>\n')
     cw, ch, gap = 340, 176, 52
     xs = [56, 56 + cw + gap, 56 + 2 * (cw + gap)]
     ys = [56, 56 + ch + 92]
@@ -214,17 +239,15 @@ def workflow():
         pc = GLOW if last else (ACC if human else "#C3CBC6")
         s.append(f'<rect x="{cw-24-pw}" y="22" width="{pw}" height="30" rx="15" fill="none" stroke="{pc}" stroke-width="1.5"/>'
                  f'<text x="{cw-24-pw/2}" y="43" text-anchor="middle" font-family="{SANS}" font-size="18" fill="{pc if not human or last else ACC}">{who}</text></g>')
-    # стрелки внутри ряда
+    # стрелки внутри ряда: от кромки карточки до кромки следующей
     for row in range(2):
-        y = ys[row] + ch / 2
+        y = ys[row] + ch // 2
         for c in range(2):
-            x1 = xs[c] + cw + 8
-            s.append(arrow(x1, y, x1 + gap - 16, y))
-    # переход 03 -> 04
-    y1 = ys[0] + ch + 8
-    y2 = ys[1] - 8
-    s.append(f'<path d="M{xs[2]+cw/2} {y1} V{y1+30} H{xs[0]+cw/2} V{y2}" stroke="{MUTE}" stroke-width="2" fill="none"/>')
-    s.append(f'<path d="M{xs[0]+cw/2-6} {y2-9} L{xs[0]+cw/2} {y2} L{xs[0]+cw/2+6} {y2-9}" stroke="{MUTE}" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>')
+            s.append(arrow(xs[c] + cw, y, xs[c + 1], y))
+    # переход 03 -> 04: вниз, влево по середине промежутка, вниз
+    ym = (ys[0] + ch + ys[1]) // 2
+    s.append(line(f"M{xs[2]+cw//2} {ys[0]+ch} V{ym} H{xs[0]+cw//2} V{ys[1]-12}"))
+    s.append(arrow(xs[0] + cw // 2, ys[1] - 12, xs[0] + cw // 2, ys[1]))
     s.append('</svg>\n')
     (OUT / "workflow.svg").write_text("".join(s), encoding="utf-8")
 
